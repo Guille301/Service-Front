@@ -1,3 +1,5 @@
+import Carrusel from "../carrusel/carrusel";
+
 function Main() {
     return (
         <main className="main">
@@ -7,6 +9,10 @@ function Main() {
             </svg>
             <input type="search" placeholder="¿Que servicio buscas?" />
             </div>
+
+            <Carrusel />
+            <Carrusel />
+            <Carrusel />
         </main>
     );
 }
