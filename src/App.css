@@ -3,6 +3,7 @@
 @import "../src/components/main/_main.scss";
 @import "../src/components/registro/registro.scss";
 @import "../src/components/mensajes/mensajes.scss";
+@import "../src/components/login/login.scss";
 
 *{
     margin: 0;
