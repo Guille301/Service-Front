@@ -6,6 +6,10 @@ import Registro from './components/registro/registro';
 import Login from './components/login/login';
 import Mensajes from './components/mensajes/mensajes';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Resultados from './components/resultados/resultados';
+import Contratados from './components/contratados/contratados';
+import PerfilPro from './components/perfiles/perfilpro';
+import Servicio from './components/servicio/servicio';
 
 function App() {
   return (
@@ -17,6 +21,10 @@ function App() {
           <Route path='/registrar' element={<Registro />} />
           <Route path='/login' element={<Login />} />
           <Route path='/mensajes' element={<Mensajes />} />
+          <Route path='/resultados' element={<Resultados />} />
+          <Route path='/contratados' element={<Contratados />} />
+          <Route path='/perfilpro' element={<PerfilPro />} />
+          <Route path='/servicio' element={<Servicio />} />
         </Routes>
         <Footer />
       </div>

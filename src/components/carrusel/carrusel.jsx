@@ -4,6 +4,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { Link } from 'react-router-dom';
 
 const styles = {
   carouselContainer: {
@@ -15,7 +16,7 @@ const styles = {
     width: '100%',
     height: 'auto',
     objectFit: 'cover',
-    borderRadius: '8px', 
+    borderRadius: '8px',
   },
 };
 
@@ -32,47 +33,59 @@ const Carrusel = () => {
         modules={[Navigation, Pagination, Autoplay]}
       >
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=1"
-            alt="Slide 1"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=1"
+              alt="Slide 1"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=2"
-            alt="Slide 2"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=2"
+              alt="Slide 2"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=3"
-            alt="Slide 3"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=3"
+              alt="Slide 3"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=4"
-            alt="Slide 4"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=4"
+              alt="Slide 4"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=5"
-            alt="Slide 5"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=5"
+              alt="Slide 5"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
         <SwiperSlide>
-          <img
-            src="https://picsum.photos/300/200?random=6"
-            alt="Slide 6"
-            style={styles.slideImage}
-          />
-        </SwiperSlide>
+          <Link to="/servicio">
+            <img
+              src="https://picsum.photos/300/200?random=6"
+              alt="Slide 6"
+              style={styles.slideImage}
+            />
+          </Link>
+          </SwiperSlide>
       </Swiper>
     </div>
   );

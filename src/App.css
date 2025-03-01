@@ -4,6 +4,8 @@
 @import "../src/components/registro/registro.scss";
 @import "../src/components/mensajes/mensajes.scss";
 @import "../src/components/login/login.scss";
+@import "../src/components/resultados/resultados.scss";
+@import "../src/components/contratados/contratados.scss";
 
 *{
     margin: 0;

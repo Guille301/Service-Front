@@ -11,7 +11,7 @@ function Navbar() {
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                         <li className="nav-item">
-                        <a className="nav-link" href="#">Servicios contratados</a>
+                        <Link to="/contratados">Servicios contratados</Link>
                         </li>
                         <li className="nav-item">
                             <a className="nav-link" href="#">Categorias</a>
@@ -19,7 +19,7 @@ function Navbar() {
                     </ul>
                     <form className="d-flex" role="search">
                         <input className="form-control me-2" type="search" placeholder="¿Que servicio buscas? " aria-label="Search" />
-                        <button className="btn btn-outline-success" type="submit">Buscar</button>
+                        <Link to="/resultados"><button className="btn btn-outline-success" type="submit">Buscar</button></Link>
                     </form>
                     <Link to="/perfil">
                         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" className="bi bi-person-circle" viewBox="0 0 16 16">
