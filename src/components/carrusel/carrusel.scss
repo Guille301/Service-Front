@@ -1,0 +1,54 @@
+.swiper {
+    margin-top: 2rem;
+}
+
+.swiper .swiper-button-prev,
+.swiper .swiper-button-next {
+    color: red;
+    --swiper-navigation-size: 30px;
+    background-color: aliceblue;
+        height: 60px;
+        width: 40px;
+        margin-top: -30px;
+        opacity: 0;
+        transition: 0.3s;
+}
+
+.swiper .swiper-button-prev {
+    border-radius: 0 65px 65px 0;
+    left: -5px;
+}
+
+.swiper .swiper-button-next {
+    border-radius: 65px 0 0 65px;
+    right: -5px;
+}
+
+.swiper:hover .swiper-button-prev,
+.swiper:hover .swiper-button-next {
+    opacity: 1;
+}
+
+.swiper .swiper-pagination {
+    --swiper-pagination-color: red;
+    --swiper-pagination-bullet-size: 6px;
+    --swiper-pagination-bullet-inactive-color: #000;
+    --swiper-pagination-bullet-inactive-opacity: 0.2;
+    --swiper-pagination-bullet-opacity: 1;
+    --swiper-pagination-bullet-horizontal-gap: 6px;
+    --swiper-pagination-bullet-vertical-gap: 6px;
+  }
+
+  //carrusel abajo//
+
+  .swiper{
+    .swiper-slide{
+        padding: 0.5rem;
+        background-color: rgb(235,235,235);
+        border-radius: 8px;
+    }
+    a{
+        text-decoration: none;
+        color: black;
+    }
+  }

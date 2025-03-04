@@ -1,6 +1,6 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -9,14 +9,13 @@ import { Link } from 'react-router-dom';
 const styles = {
   carouselContainer: {
     width: '100%',
-    maxWidth: '100vw',
+    maxWidth: '50vw',
     margin: '0 auto',
   },
   slideImage: {
     width: '100%',
     height: 'auto',
     objectFit: 'cover',
-    borderRadius: '8px',
   },
 };
 
@@ -24,13 +23,12 @@ const Carrusel = () => {
   return (
     <div style={styles.carouselContainer}>
       <Swiper
-        spaceBetween={40}
+        spaceBetween={0}
         slidesPerView={4}
         navigation
-        pagination={{ clickable: true }}
         autoplay={{ delay: 3000 }}
         loop={true}
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[Navigation, Autoplay]}
       >
         <SwiperSlide>
           <Link to="/servicio">
@@ -39,8 +37,11 @@ const Carrusel = () => {
               alt="Slide 1"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
         <SwiperSlide>
           <Link to="/servicio">
             <img
@@ -48,8 +49,11 @@ const Carrusel = () => {
               alt="Slide 2"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
         <SwiperSlide>
           <Link to="/servicio">
             <img
@@ -57,8 +61,11 @@ const Carrusel = () => {
               alt="Slide 3"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
         <SwiperSlide>
           <Link to="/servicio">
             <img
@@ -66,8 +73,11 @@ const Carrusel = () => {
               alt="Slide 4"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
         <SwiperSlide>
           <Link to="/servicio">
             <img
@@ -75,8 +85,11 @@ const Carrusel = () => {
               alt="Slide 5"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
         <SwiperSlide>
           <Link to="/servicio">
             <img
@@ -84,8 +97,11 @@ const Carrusel = () => {
               alt="Slide 6"
               style={styles.slideImage}
             />
+            <h5>Mecanico</h5>
+            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
+            <p>$ 399/h</p>
           </Link>
-          </SwiperSlide>
+        </SwiperSlide>
       </Swiper>
     </div>
   );
