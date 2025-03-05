@@ -1,0 +1,30 @@
+.stars {
+    font-size: 24px;
+    color: gold;
+    letter-spacing: 2px;
+}
+
+.contenedor-servicio {
+    background-color: white;
+    margin: auto;
+    padding: 1rem;
+    width: 50%;
+    .posicion-servicio {
+        gap: 1rem;
+        display: flex;
+        flex-direction: column;
+        .posicion-titulo {
+            display: flex;
+
+            .titulo-servicio {
+                display: flex;
+                flex-direction: column;
+
+                img {
+                    width: 50%;
+
+                }
+            }
+        }
+    }
+}

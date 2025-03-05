@@ -7,9 +7,16 @@
 @import "../src/components/resultados/resultados.scss";
 @import "../src/components/contratados/contratados.scss";
 @import "../src//components/carrusel/carrusel.scss";
+@import "../src/components/servicio/servicio.scss";
+@import "../src/components/perfiles/perfilpro.scss";
+
+body{
+    background-color: rgb(235, 235, 235) !important; 
+}
 
 *{
     margin: 0;
     border: 0;
     padding: 0;
 };
+
