@@ -1,5 +1,28 @@
 .stars {
-    font-size: 24px;
-    color: gold;
-    letter-spacing: 2px;
+  font-size: 24px;
+  color: gold;
+  letter-spacing: 2px;
+}
+
+.contenedor-perfilpro {
+  background-color: white;
+  margin: auto;
+  padding: 1rem;
+  width: 40%;
+  div {
+    display: flex;
+    gap: 0.5rem;
+    img{
+      width: 40%;
+      border-radius: 50%;
+    }
+    div {
+      display: flex;
+      flex-direction: column;
+    }
   }
+  .comentarios {
+    display: flex;
+    justify-content: space-between;
+}
+}

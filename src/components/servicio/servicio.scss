@@ -8,23 +8,93 @@
     background-color: white;
     margin: auto;
     padding: 1rem;
-    width: 50%;
+    width: 40%;
+
     .posicion-servicio {
         gap: 1rem;
         display: flex;
         flex-direction: column;
+
         .posicion-titulo {
             display: flex;
+            gap: 1rem;
 
             .titulo-servicio {
                 display: flex;
                 flex-direction: column;
-
+                a{
+                    text-decoration: none;
+                    color: rgb(36, 36, 36);
+                }
                 img {
                     width: 50%;
 
                 }
             }
+        }
+
+        .botones-servicio {
+            display: flex;
+            width: 75%;
+            border-bottom: rgb(235, 235, 235) solid 0.15rem;
+            padding-bottom: 1rem;
+
+            .btn {
+                margin-right: 1rem;
+                background-color: transparent;
+                border: none;
+
+                a {
+                    color: rgb(36, 36, 36);
+                    text-decoration: none;
+                }
+            }
+        }
+
+        .caracteristicas {
+            display: flex;
+
+            div {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .caracteristicas-b {
+                margin-left: 25%;
+            }
+        }
+
+        .trato {
+            width: 100%;
+            justify-content: center;
+            gap: 5rem;
+
+            .btn {
+                margin: 0;
+                border: rgb(235, 235, 235) solid 0.25rem;
+                color: #4A90E2;
+                font-size: x-large;
+                padding: 1rem 8rem;
+                font-weight: bold;
+            }
+        }
+
+        textarea {
+            height: 200px;
+            padding: 0.5rem;
+            border: rgb(235, 235, 235) solid 0.25rem;
+            border-radius: 8px;
+            resize: none;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+
+        .comentarios {
+            display: flex;
+            justify-content: space-between;
         }
     }
 }
