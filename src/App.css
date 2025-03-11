@@ -9,6 +9,9 @@
 @import "../src//components/carrusel/carrusel.scss";
 @import "../src/components/servicio/servicio.scss";
 @import "../src/components/perfiles/perfilpro.scss";
+@import "../src/components/contratacion/contratacion.scss";
+@import "../src/components/notificacion/notificacion.scss";
+@import "../src/components/perfiles/perfil.scss";
 
 body{
     background-color: rgb(235, 235, 235) !important; 

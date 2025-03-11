@@ -1,0 +1,17 @@
+.notificacion-posicion {
+    display: flex;
+    justify-content: center;
+
+
+    .notificacion-tamaño {
+        background-color: white;
+        padding: 1rem;
+        width: 30%;
+        div{
+            .respuesta{
+                padding: 0.5rem 5rem;
+                border-radius: 0;
+            }
+        }
+    }
+}

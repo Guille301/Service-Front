@@ -72,9 +72,11 @@ function Servicio() {
                     </div>
                 </div>
                 <div className="botones-servicio trato">
-                    <button className="btn btn-primary">
-                        Contratar
-                    </button>
+                    <Link to="/contratacion">
+                        <button className="btn btn-primary">
+                            Contratar
+                        </button>
+                    </Link>
                     <button className="btn btn-primary">
                         Preguntar
                     </button>

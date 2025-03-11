@@ -10,6 +10,9 @@ import Resultados from './components/resultados/resultados';
 import Contratados from './components/contratados/contratados';
 import PerfilPro from './components/perfiles/perfilpro';
 import Servicio from './components/servicio/servicio';
+import Contratacion from './components/contratacion/contratacion';
+import Notificacion from './components/notificacion/notificacion';
+import Perfil from './components/perfiles/perfil';
 
 function App() {
   return (
@@ -25,6 +28,9 @@ function App() {
           <Route path='/contratados' element={<Contratados />} />
           <Route path='/perfilpro' element={<PerfilPro />} />
           <Route path='/servicio' element={<Servicio />} />
+          <Route path='/contratacion' element={<Contratacion />} />
+          <Route path='/notificacion' element={<Notificacion />} />
+          <Route path='/perfil' element={<Perfil />} />
         </Routes>
         <Footer />
       </div>

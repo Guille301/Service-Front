@@ -1,0 +1,18 @@
+.perfil-posicion {
+    display: flex;
+    justify-content: center;
+
+    .perfil-tamaño {
+        border-radius: 8px;
+        display: flex;
+        gap: 1rem;
+        background-color: white;
+        padding: 1rem;
+        width: 80%;
+
+        img {
+            width: 500px;
+            border-radius: 50%;
+        }
+    }
+}

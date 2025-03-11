@@ -1,0 +1,39 @@
+.contratacion-posicion {
+    display: flex;
+    justify-content: center;
+
+
+    .contratacion-tamaño {
+        background-color: white;
+        padding: 1rem;
+        width: 30%;
+
+        .contratacion-detalles {
+            background-color: rgb(235, 235, 235);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+
+            div {
+                display: flex;
+
+                img {
+                    width: 100px;
+                    border-radius: 8px;
+                }
+            }
+        }
+
+        .contratacion-valores {
+            display: flex;
+            flex-direction: column;
+
+            input {
+                background-color: rgb(235, 235, 235);
+                padding: 0.5rem;
+                border-radius: 8px;
+                margin: 0.5rem 0;
+            }
+        }
+    }
+}
