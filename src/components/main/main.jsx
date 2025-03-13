@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import Banner from "../carrusel/banner";
 import Carrusel from "../carrusel/carrusel";
+import CarruselSocial from "../carrusel/social";
 
 function Main() {
     return (
@@ -13,6 +15,11 @@ function Main() {
             <Carrusel />
             <h2>Reparaciones</h2>
             <Carrusel />
+            <div className="carrusel-social">
+                <h2>Personas que quizas conozcas</h2>
+                <Link to="/social/resultados">Conocer más...</Link>
+            </div>
+            <CarruselSocial />
         </main>
     );
 }

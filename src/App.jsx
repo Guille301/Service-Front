@@ -13,6 +13,7 @@ import Servicio from './components/servicio/servicio';
 import Contratacion from './components/contratacion/contratacion';
 import Notificacion from './components/notificacion/notificacion';
 import Perfil from './components/perfiles/perfil';
+import Social from './components/resultados/social';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path='/contratacion' element={<Contratacion />} />
           <Route path='/notificacion' element={<Notificacion />} />
           <Route path='/perfil' element={<Perfil />} />
+          <Route path='/social/resultados' element={<Social />} />
         </Routes>
         <Footer />
       </div>
