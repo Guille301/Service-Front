@@ -1,19 +1,19 @@
 import './App.css'
-import Navbar from './components/navbar/navbar';
-import Footer from './components/footer/footer';
-import Main from './components/main/main';
-import Registro from './components/registro/registro';
-import Login from './components/login/login';
-import Mensajes from './components/mensajes/mensajes';
+import Navbar from './layout/header/header';
+import Footer from './layout/footer/footer';
+import Main from './layout/main/main';
+import Registro from './pages/registro/registro';
+import Login from './pages/login/login';
+import Mensajes from './pages/mensajes/mensajes';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Resultados from './components/resultados/resultados';
-import Contratados from './components/contratados/contratados';
-import PerfilPro from './components/perfiles/perfilpro';
-import Servicio from './components/servicio/servicio';
-import Contratacion from './components/contratacion/contratacion';
-import Notificacion from './components/notificacion/notificacion';
-import Perfil from './components/perfiles/perfil';
-import Social from './components/resultados/social';
+import Buscador from './pages/buscador/buscadorServicios/buscadorServicios';
+import Contratados from './pages/serviciosContratados/contratados';
+import PerfilPro from './pages/perfiles/perfilPro/perfilPro';
+import Servicio from './pages/servicio/servicio';
+import Contratacion from './pages/contratarServicio/contratacion';
+import Notificacion from './pages/notificacion/notificacion';
+import Perfil from './pages/perfiles/perfilCliente/perfilCliente';
+import Social from './pages/buscador/buscadorAmigos/buscadorAmigos';
 
 function App() {
   return (
@@ -25,7 +25,7 @@ function App() {
           <Route path='/registrar' element={<Registro />} />
           <Route path='/login' element={<Login />} />
           <Route path='/mensajes' element={<Mensajes />} />
-          <Route path='/resultados' element={<Resultados />} />
+          <Route path='/buscador' element={<Buscador />} />
           <Route path='/contratados' element={<Contratados />} />
           <Route path='/perfilpro' element={<PerfilPro />} />
           <Route path='/servicio' element={<Servicio />} />

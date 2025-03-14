@@ -5,9 +5,9 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
-import banner1 from '../../assets/banner1.png'
-import banner2 from '../../assets/banner2.png'
-import banner3 from '../../assets/banner3.png'
+import banner1 from '../../../assets/banner1.png'
+import banner2 from '../../../assets/banner2.png'
+import banner3 from '../../../assets/banner3.png'
 
 const styles = {
   carouselContainer: {

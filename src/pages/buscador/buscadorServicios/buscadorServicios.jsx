@@ -15,7 +15,7 @@ const products = [
     { id: 10, title: "Producto 10", description: "Descripción del producto 10", image: "https://picsum.photos/150/100?random=10" },
 ];
 
-function Resultados() {
+function Buscador() {
     return (
         <div className="resultados">
             <ul>
@@ -79,4 +79,4 @@ function Resultados() {
     );
 }
 
-export default Resultados;
+export default Buscador;

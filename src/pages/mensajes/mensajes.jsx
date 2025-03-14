@@ -1,8 +1,8 @@
 function Mensajes() {
     return (
-        <div className="mensajes">
+        <section className="mensajes">
            ¡No hay mensajes nuevos que mostrar!
-        </div>
+        </section>
     );
 }
 

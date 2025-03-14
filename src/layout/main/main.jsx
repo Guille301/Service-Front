@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import Banner from "../carrusel/banner";
-import Carrusel from "../carrusel/carrusel";
-import CarruselSocial from "../carrusel/social";
+import Banner from "../../components/carrusel/carruselBanner/carruselBanner";
+import Carrusel from "../../components/carrusel/carruselServicios/carruselServicios";
+import CarruselSocial from "../../components/carrusel/carruselAmigos/carruselAmigos";
 
 function Main() {
     return (

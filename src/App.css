@@ -1,17 +1,17 @@
-@import "../src/components/navbar/_navbar.scss";
-@import "../src/components/footer/_footer.scss";
-@import "../src/components/main/_main.scss";
-@import "../src/components/registro/registro.scss";
-@import "../src/components/mensajes/mensajes.scss";
-@import "../src/components/login/login.scss";
-@import "../src/components/resultados/resultados.scss";
-@import "../src/components/contratados/contratados.scss";
-@import "../src//components/carrusel/carrusel.scss";
-@import "../src/components/servicio/servicio.scss";
-@import "../src/components/perfiles/perfilpro.scss";
-@import "../src/components/contratacion/contratacion.scss";
-@import "../src/components/notificacion/notificacion.scss";
-@import "../src/components/perfiles/perfil.scss";
+@import "../src/layout/header/_header.scss";
+@import "../src/layout/footer/_footer.scss";
+@import "../src/layout/main/_main.scss";
+@import "../src/pages/registro/registro.scss";
+@import "../src/pages/mensajes/mensajes.scss";
+@import "../src/pages/login/login.scss";
+@import "../src/pages/buscador/buscadorServicios/buscadorServicios.scss";
+@import "../src/pages/serviciosContratados/contratados.scss";
+@import "../src/components/carrusel/carruselServicios/carruselServicios.scss";
+@import "../src/pages/servicio/servicio.scss";
+@import "../src/pages/perfiles/perfilPro/perfilPro.scss";
+@import "../src/pages/contratarServicio/contratacion.scss";
+@import "../src/pages/notificacion/notificacion.scss";
+@import "../src/pages/perfiles/perfilCliente/perfilCliente.scss";
 
 body{
     background-color: rgb(235, 235, 235) !important; 
