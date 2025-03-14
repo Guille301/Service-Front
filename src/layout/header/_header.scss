@@ -1,24 +1,19 @@
-nav {
-    background-color: #37F9F9;
+.navbar {
+    background-color: #32a6db;
     width: 100vw;
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 2rem;
-    div {
+    .container-fluid {
         a {
-            color: black;
+            color: white;
             text-decoration: none;
             margin: 1rem;
-        }
-
-        h1 {
-            font-size: 24px;
-        }
-
-        svg {
-            margin-left: 0.5rem;
+            img{
+                width: 100px;
+            }
         }
         li{
             display: flex;
