@@ -15,7 +15,7 @@ const social = [
     { id: 10, name: "Camila Herrera", image: "https://picsum.photos/150/100?random=20" },
 ];
 
-function Social() {
+function BuscadorAmigos() {
     return (
         <div className="resultados">
             <ul>
@@ -57,4 +57,4 @@ function Social() {
     );
 }
 
-export default Social;
+export default BuscadorAmigos;

@@ -13,7 +13,8 @@ import Servicio from './pages/servicio/servicio';
 import Contratacion from './pages/contratarServicio/contratacion';
 import Notificacion from './pages/notificacion/notificacion';
 import Perfil from './pages/perfiles/perfilCliente/perfilCliente';
-import Social from './pages/buscador/buscadorAmigos/buscadorAmigos';
+import BuscadorAmigos from './pages/buscador/buscadorAmigos/buscadorAmigos';
+import Social from './pages/social/social';
 
 function App() {
   return (
@@ -32,7 +33,9 @@ function App() {
           <Route path='/contratacion' element={<Contratacion />} />
           <Route path='/notificacion' element={<Notificacion />} />
           <Route path='/perfil' element={<Perfil />} />
-          <Route path='/social/resultados' element={<Social />} />
+          <Route path='/social' element={<Social />} />
+          <Route path='/resultados' element={<Buscador />} />
+          <Route path='/social/resultados' element={<BuscadorAmigos />} />
         </Routes>
         <Footer />
       </div>

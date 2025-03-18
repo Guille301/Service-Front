@@ -4,7 +4,7 @@
 
 .swiper .swiper-button-prev,
 .swiper .swiper-button-next {
-    color: red;
+    color: #32a6db;
     --swiper-navigation-size: 30px;
     background-color: aliceblue;
         height: 60px;
@@ -30,7 +30,7 @@
 }
 
 .swiper .swiper-pagination {
-    --swiper-pagination-color: red;
+    --swiper-pagination-color: #32a6db;
     --swiper-pagination-bullet-size: 6px;
     --swiper-pagination-bullet-inactive-color: #000;
     --swiper-pagination-bullet-inactive-opacity: 0.2;
@@ -46,6 +46,7 @@
         padding: 0.5rem;
         background-color: white;
         border-radius: 8px;
+        margin-bottom: 2rem;
     }
     a{
         text-decoration: none;

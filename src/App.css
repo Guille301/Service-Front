@@ -12,6 +12,8 @@
 @import "../src/pages/contratarServicio/contratacion.scss";
 @import "../src/pages/notificacion/notificacion.scss";
 @import "../src/pages/perfiles/perfilCliente/perfilCliente.scss";
+@import "../src/components/carrusel/carruselAmigos/carruselAmigos.scss";
+@import "../src/pages/social/social.scss";
 
 body{
     background-color: rgb(235, 235, 235) !important; 

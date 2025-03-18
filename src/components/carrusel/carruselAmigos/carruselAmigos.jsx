@@ -37,6 +37,10 @@ const social = [
 function CarruselAmigos() {
     return (
         <div style={styles.carouselContainer}>
+            <div className="carrusel-social">
+                <h2>Personas que quizas conozcas</h2>
+                <Link to="/social">Conocer más...</Link>
+            </div>
             <Swiper
                 spaceBetween={10}
                 slidesPerView={4}
@@ -47,10 +51,6 @@ function CarruselAmigos() {
             >
                 {social.map(person => (
                     <SwiperSlide className="contenedor-social" key={person.id}>
-                        <div className="carrusel-social">
-                            <h2>Personas que quizas conozcas</h2>
-                            <Link to="/social/resultados">Conocer más...</Link>
-                        </div>
                         <Link to="/perfil">
                             <img
                                 src={person.image}
