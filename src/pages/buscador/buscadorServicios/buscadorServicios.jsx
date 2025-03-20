@@ -58,7 +58,7 @@ function Buscador() {
                     {products.map((product) => (
                         <div key={product.id} className="col-12 mb-3">
                             <div className="card d-flex flex-row align-items-center p-3">
-                                <Link to="/servicio">
+                                <Link to="/dashboard/servicio" className="d-flex flex-row align-items-center text-decoration-none text-dark">
                                     <img
                                         src={product.image}
                                         className="rounded me-3"

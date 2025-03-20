@@ -34,7 +34,7 @@ const Carrusel = () => {
 
 
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=1"
               alt="Slide 1"
@@ -46,7 +46,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=2"
               alt="Slide 2"
@@ -58,7 +58,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=3"
               alt="Slide 3"
@@ -70,7 +70,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=4"
               alt="Slide 4"
@@ -82,7 +82,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=5"
               alt="Slide 5"
@@ -94,7 +94,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=6"
               alt="Slide 6"
@@ -118,7 +118,7 @@ const Carrusel = () => {
         modules={[Navigation, Autoplay]}
       >
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=1"
               alt="Slide 1"
@@ -130,7 +130,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=2"
               alt="Slide 2"
@@ -142,7 +142,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=3"
               alt="Slide 3"
@@ -154,7 +154,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=4"
               alt="Slide 4"
@@ -166,7 +166,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=5"
               alt="Slide 5"
@@ -178,7 +178,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=6"
               alt="Slide 6"
@@ -202,7 +202,7 @@ const Carrusel = () => {
         modules={[Navigation, Autoplay]}
       >
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=1"
               alt="Slide 1"
@@ -214,7 +214,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=2"
               alt="Slide 2"
@@ -226,7 +226,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=3"
               alt="Slide 3"
@@ -238,7 +238,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=4"
               alt="Slide 4"
@@ -250,7 +250,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=5"
               alt="Slide 5"
@@ -262,7 +262,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=6"
               alt="Slide 6"
@@ -286,7 +286,7 @@ const Carrusel = () => {
         modules={[Navigation, Autoplay]}
       >
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=1"
               alt="Slide 1"
@@ -298,7 +298,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=2"
               alt="Slide 2"
@@ -310,7 +310,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=3"
               alt="Slide 3"
@@ -322,7 +322,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=4"
               alt="Slide 4"
@@ -334,7 +334,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=5"
               alt="Slide 5"
@@ -346,7 +346,7 @@ const Carrusel = () => {
           </Link>
         </SwiperSlide>
         <SwiperSlide>
-          <Link to="/servicio">
+          <Link to="/dashboard/servicio">
             <img
               src="https://picsum.photos/300/200?random=6"
               alt="Slide 6"

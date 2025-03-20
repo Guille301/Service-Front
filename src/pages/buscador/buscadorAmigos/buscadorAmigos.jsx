@@ -34,7 +34,7 @@ function BuscadorAmigos() {
                     {social.map((social) => (
                         <div key={social.id} className="col-12 mb-3">
                             <div className="card d-flex flex-row align-items-center p-3">
-                                <Link to="/perfil">
+                                <Link to="/dashboard/perfil">
                                     <img
                                         src={social.image}
                                         className="rounded me-3"

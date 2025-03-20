@@ -53,7 +53,7 @@ function Social() {
         <div className="social">
             <form className="d-flex" role="search">
                 <input className="form-control me-2" type="search" placeholder="Busca a un amigo" aria-label="Search" />
-                <Link to="/social/resultados"><button className="btn btn-outline-success" type="submit">Buscar</button></Link>
+                <Link to="/dashboard/social/resultados"><button className="btn btn-outline-success" type="submit">Buscar</button></Link>
             </form>
             <h2 className="h2-tus-amigos">Tus amigos</h2>
             <Swiper
@@ -66,7 +66,7 @@ function Social() {
             >
                 {social.map(person => (
                     <SwiperSlide className="contenedor-social" key={person.id}>
-                        <Link to="/perfil">
+                        <Link to="/dashboard/perfil">
                             <img
                                 src={person.image}
                                 className="me-3"
@@ -92,7 +92,7 @@ function Social() {
             >
                 {recomendados.map(person => (
                     <SwiperSlide className="contenedor-social" key={person.id}>
-                        <Link to="/perfil">
+                        <Link to="/dashboard/perfil">
                             <img
                                 src={person.image}
                                 className="me-3"

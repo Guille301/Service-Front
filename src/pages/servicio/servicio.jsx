@@ -12,7 +12,7 @@ function Servicio() {
                         <h2>Cambio de focos a domicilio</h2>
                         <h4>Lo recomienda: Susanita, Gimenita</h4>
                         <p><span className="stars">★★★★</span>(20)</p>
-                        <Link to="/perfilpro"><h3>Juan Perez</h3></Link>
+                        <Link to="/dashboard/perfilpro"><h3>Juan Perez</h3></Link>
                     </div>
                 </div>
                 <div className="botones-servicio">
@@ -72,7 +72,7 @@ function Servicio() {
                     </div>
                 </div>
                 <div className="botones-servicio trato">
-                    <Link to="/contratacion">
+                    <Link to="/dashboard/contratacion">
                         <button className="btn btn-primary">
                             Contratar
                         </button>
