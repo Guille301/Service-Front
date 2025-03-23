@@ -1,0 +1,37 @@
+.resultados {
+    nav {
+        margin-left: 2rem;
+    }
+
+    div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        a {
+            text-decoration: none;
+        }
+
+        .nombre-resultados {
+            color: black;
+        }
+
+        .btn-resultados {
+            margin: 0;
+            border: 0.25rem solid #32a6db;
+            border-radius: 0.25rem;
+            color: #32a6db;
+            font-size: x-large;
+            padding: 1rem 4rem;
+            font-weight: bold;
+            background-color: transparent;
+            cursor: pointer;
+            transition: background-color 0.3s ease; 
+        }
+
+        .btn-resultados:hover {
+            background-color: #32a6db;
+            color: white;
+        }
+    }
+}

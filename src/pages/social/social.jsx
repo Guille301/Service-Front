@@ -15,8 +15,9 @@ const styles = {
         margin: '0 auto',
     },
     slideImage: {
-        width: '250px',
-        height: '250px',
+        width: '100%',
+        height: 'auto',
+        aspectRatio: '1 / 1',
         objectFit: 'cover',
         borderRadius: '50%',
     },
@@ -52,8 +53,10 @@ function Social() {
     return (
         <div className="social">
             <form className="d-flex" role="search">
-                <input className="form-control me-2" type="search" placeholder="Busca a un amigo" aria-label="Search" />
-                <Link to="/social/resultados"><button className="btn btn-outline-success" type="submit">Buscar</button></Link>
+                <input className="barra-social" type="search" placeholder="Busca a un amigo" aria-label="Search" />
+                <Link to="/social/resultados"><button className="btn-social" type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                                </svg></button></Link>
             </form>
             <h2 className="h2-tus-amigos">Tus amigos</h2>
             <Swiper
@@ -103,7 +106,12 @@ function Social() {
                                 <h5 className="mb-1">{person.name}</h5>
                             </div>
                         </Link>
-                        <button className="btn btn-outline-primary btn-agregar" type="submit">Agregar</button>
+                        <button className="btn-agregar" type="submit">
+                            Agregar
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-plus-lg" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
+                            </svg>
+                        </button>
                     </SwiperSlide>
                 ))}
             </Swiper>

@@ -74,8 +74,15 @@
                 border: rgb(235, 235, 235) solid 0.25rem;
                 color: #32a6db;
                 font-size: x-large;
-                padding: 1rem 8rem;
+                padding: 1rem 4rem;
                 font-weight: bold;
+                cursor: pointer;
+                transition: background-color 0.3s ease; 
+            }
+    
+            .btn:hover {
+                background-color: #32a6db;
+                color: white;
             }
         }
 

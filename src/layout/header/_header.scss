@@ -6,18 +6,33 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 2rem;
+
     .container-fluid {
         a {
             color: white;
             text-decoration: none;
             margin: 0 1rem;
-            img{
+
+            img {
                 width: 100px;
             }
         }
-        li{
+
+        li {
             display: flex;
             align-items: center;
+        }
+    }
+    form {
+        .barra-nav{
+            padding: 0.5rem;
+            width: 100%;
+        }
+        a {
+            margin: 0 !important;
+            .btn-buscador {
+                background-color: white;padding: 0.5rem;
+            }
         }
     }
 }

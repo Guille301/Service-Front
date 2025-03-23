@@ -24,7 +24,7 @@ function Contratados() {
                                 <p className="mb-0 text-muted">{product.estado}</p>
                             </div>
 
-                            <button disabled={product.estado === "En Espera"} className="btn btn-primary ms-auto">
+                            <button disabled={product.estado === "En Espera"} className="ms-auto btn-clasificar">
                                 Clasificar
                             </button>
                         </div>

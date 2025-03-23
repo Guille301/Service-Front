@@ -3,3 +3,25 @@
     justify-content: space-between;
     align-items: flex-end;
 }
+
+.btn-agregar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    border: 0.25rem solid #32a6db;
+    border-radius: 0.25rem;
+    color: #32a6db;
+    font-size: x-large;
+    padding: 1rem 4rem;
+    font-weight: bold;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease; 
+}
+
+.btn-agregar:hover {
+    background-color: #32a6db;
+    color: white;
+}

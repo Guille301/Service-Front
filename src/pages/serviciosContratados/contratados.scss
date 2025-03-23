@@ -1,0 +1,29 @@
+.btn-clasificar {
+    margin: 0;
+    border: 0.25rem solid #32a6db;
+    border-radius: 0.25rem;
+    color: #32a6db;
+    font-size: x-large;
+    padding: 1rem 4rem;
+    font-weight: bold;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease; 
+}
+
+.btn-clasificar:hover {
+    background-color: #32a6db;
+    color: white;
+}
+
+.btn-clasificar:disabled {
+    cursor: not-allowed;
+    border-color: #b0d3e6;
+    color: #b0d3e6;
+    background-color: transparent;
+}
+
+.btn-clasificar:disabled:hover {
+    background-color: transparent; 
+    color: #b0d3e6;
+}
