@@ -1,5 +1,5 @@
 // ClienteApi.js
-const BASE_URL = "https://localhost:7036";
+const BASE_URL = "http://localhost:5136";
 //Debo poner el local host que me aparezca en el swagger.
 
 // Alta cliente
@@ -41,25 +41,40 @@ export const AltaCliente = async (
             fotoPerfil: fotoPerfil || "", // Si no se proporciona, se envía una cadena vacía
         };
 
+        console.log(clienteData);
         // Enviar la solicitud al backend
         const response = await fetch(`${BASE_URL}/api/Cliente/AltaCliente`, {
             method: "POST",
+            mode: 'cors', // ← Asegúrate de especificar el modo
+            credentials: 'include', // ← Necesario para CORS con credenciales
+
             headers: {
                 "Content-Type": "application/json",
+                "Accept": "application/json"
+
             },
             body: JSON.stringify(clienteData),
         });
 
-        // Manejar la respuesta
+        console.log("Status:", response.status);
+        console.log("Headers:", [...response.headers.entries()]);
+
+
+        
         if (response.status === 200 || response.status === 201) {
-            return response.json(); // Retorna los datos del cliente creado
+            console.log("Codigo 200");
+            return response.json(); 
         } else if (response.status === 409) {
-            return Promise.reject("El cliente ya existe"); // Ejemplo de manejo de conflictos
+            console.log("Codigo 409")
+            return Promise.reject("El cliente ya existe"); 
         } else {
+            console.log("Errores en api")
             const errorData = await response.json();
             return Promise.reject(errorData.message || "Ha ocurrido un error");
         }
     } catch (error) {
+        console.log("Error conexion")
+
         return Promise.reject("Error de conexión: " + error.message);
     }
 };

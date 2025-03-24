@@ -183,7 +183,7 @@ const Register = () => {
                             id="fotoPerfil"
                             accept="image/*"
                             onChange={handleChange}
-                            required
+                            
                         />
                     </div>
                     <button type="submit" className="btn btn-primary w-100">Registrarse</button>

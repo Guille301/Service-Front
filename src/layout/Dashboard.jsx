@@ -19,8 +19,6 @@ import BuscadorAmigos from '../pages/buscador/buscadorAmigos/buscadorAmigos';
 import Social from '../pages/social/social';
 
 const Dashboard = () => {
-    const location = useLocation();
-    console.log("Ruta actual:", location.pathname); // Verifica qué ruta está detectando React Router
     return (
       <div className="dashboard">
         <Navbar />
