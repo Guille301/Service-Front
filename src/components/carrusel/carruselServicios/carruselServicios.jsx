@@ -1,10 +1,14 @@
-import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
+
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchServiciosBelleza,fetchServiciosReparaciones,fetchServiciosMecanicos } from '../../../app/thunks/serviciosThunks';
+
 
 const styles = {
   carouselContainer: {
@@ -20,9 +24,84 @@ const styles = {
 };
 
 const Carrusel = () => {
+
+  const dispatch = useDispatch();
+  const { belleza,reparaciones,mecanico ,loading, error } = useSelector((state) => state.servicios);
+
+  useEffect(() => {
+    dispatch(fetchServiciosBelleza());
+  }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchServiciosReparaciones());
+  }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchServiciosMecanicos());
+  }, [dispatch]);
+
+  if (loading) return <div>Cargando servicios de belleza...</div>;
+  if (error) return <div>Error: {error}</div>;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   return (
     <div style={styles.carouselContainer}>
-      <h2>Recomendados</h2>
+
+
+
+
+      
+          <h2>Belleza</h2>
+
+          <Swiper
+            spaceBetween={0}
+            slidesPerView={4}
+            navigation
+            autoplay={{ delay: 3000 }}
+            loop={true}
+            modules={[Navigation, Autoplay]}
+          >
+            {belleza.map((servicio, index) => (
+                    <SwiperSlide key={servicio.nombre || index}>
+                      <Link to="/dashboard/servicio">
+                        {servicio.fotoServicio ? (
+                          <img
+                            src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
+                            alt={servicio.nombre}
+                            style={styles.slideImage}
+                          />
+                        ) : (
+                          <img
+                            src={`https://picsum.photos/300/200?random=${index}`}
+                            alt={servicio.nombre}
+                            style={styles.slideImage}
+                          />
+                        )}
+                        <h5>{servicio.nombre}</h5>
+                        <p>{servicio.descripcion || 'Descripción no disponible'}</p>
+                        <p>$ {servicio.precio}/h</p>
+                      </Link>
+                    </SwiperSlide>
+                  ))}
+            </Swiper>
+
+
+            <h2>Reparaciones del hogar</h2>
       <Swiper
         spaceBetween={0}
         slidesPerView={4}
@@ -31,84 +110,32 @@ const Carrusel = () => {
         loop={true}
         modules={[Navigation, Autoplay]}
       >
-
-
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=1"
-              alt="Slide 1"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=2"
-              alt="Slide 2"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=3"
-              alt="Slide 3"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=4"
-              alt="Slide 4"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=5"
-              alt="Slide 5"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=6"
-              alt="Slide 6"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
+        {reparaciones.map((servicio, index) => ( 
+          <SwiperSlide key={servicio.nombre || index}>
+            <Link to="/dashboard/servicio">
+              {servicio.fotoServicio ? (
+                <img
+                  src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
+                  alt={servicio.nombre}
+                  style={styles.slideImage}
+                />
+              ) : (
+                <img
+                  src={`https://picsum.photos/300/200?random=${index}`}
+                  alt={servicio.nombre}
+                  style={styles.slideImage}
+                />
+              )}
+              <h5>{servicio.nombre}</h5>
+              <p>{servicio.descripcion || 'Descripción no disponible'}</p>
+              <p>$ {servicio.precio}/h</p>
+            </Link>
+          </SwiperSlide>
+        ))}
       </Swiper>
 
-      <h2>Belleza</h2>
 
+      <h2>Mecanico</h2>
       <Swiper
         spaceBetween={0}
         slidesPerView={4}
@@ -117,247 +144,63 @@ const Carrusel = () => {
         loop={true}
         modules={[Navigation, Autoplay]}
       >
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=1"
-              alt="Slide 1"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=2"
-              alt="Slide 2"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=3"
-              alt="Slide 3"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=4"
-              alt="Slide 4"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=5"
-              alt="Slide 5"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=6"
-              alt="Slide 6"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
+        {mecanico.map((servicio, index) => ( 
+          <SwiperSlide key={servicio.nombre || index}>
+            <Link to="/dashboard/servicio">
+              {servicio.fotoServicio ? (
+                <img
+                  src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
+                  alt={servicio.nombre}
+                  style={styles.slideImage}
+                />
+              ) : (
+                <img
+                  src={`https://picsum.photos/300/200?random=${index}`}
+                  alt={servicio.nombre}
+                  style={styles.slideImage}
+                />
+              )}
+              <h5>{servicio.nombre}</h5>
+              <p>{servicio.descripcion || 'Descripción no disponible'}</p>
+              <p>$ {servicio.precio}/h</p>
+            </Link>
+          </SwiperSlide>
+        ))}
       </Swiper>
 
-      <h2>Legales</h2>
 
-      <Swiper
-        spaceBetween={0}
-        slidesPerView={4}
-        navigation
-        autoplay={{ delay: 3000 }}
-        loop={true}
-        modules={[Navigation, Autoplay]}
-      >
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=1"
-              alt="Slide 1"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=2"
-              alt="Slide 2"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=3"
-              alt="Slide 3"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=4"
-              alt="Slide 4"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=5"
-              alt="Slide 5"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=6"
-              alt="Slide 6"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-      </Swiper>
 
-      <h2>Reparaciones</h2>
 
-      <Swiper
-        spaceBetween={0}
-        slidesPerView={4}
-        navigation
-        autoplay={{ delay: 3000 }}
-        loop={true}
-        modules={[Navigation, Autoplay]}
-      >
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=1"
-              alt="Slide 1"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=2"
-              alt="Slide 2"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=3"
-              alt="Slide 3"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=4"
-              alt="Slide 4"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=5"
-              alt="Slide 5"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-        <SwiperSlide>
-          <Link to="/dashboard/servicio">
-            <img
-              src="https://picsum.photos/300/200?random=6"
-              alt="Slide 6"
-              style={styles.slideImage}
-            />
-            <h5>Mecanico</h5>
-            <p>Mecanico automotriz, trabajamos con todo tipo de vehiculo</p>
-            <p>$ 399/h</p>
-          </Link>
-        </SwiperSlide>
-      </Swiper>
+
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     </div>
   );
 };
