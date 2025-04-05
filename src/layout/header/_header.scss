@@ -1,38 +1,31 @@
 .navbar {
     background-color: #32a6db;
-    width: 100vw;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 2rem;
+.offcanvas-body, .offcanvas-header{
+    background-color: #32a6db;
+}
+    ul {
+        gap: 0.8rem;
+    }
 
-    .container-fluid {
-        a {
-            color: white;
-            text-decoration: none;
-            margin: 0 1rem;
+    a {
+        color: white;
+        text-decoration: none;
 
-            img {
-                width: 100px;
-            }
-        }
-
-        li {
-            display: flex;
-            align-items: center;
+        img {
+            width: 30%;
         }
     }
-    form {
-        .barra-nav{
-            padding: 0.5rem;
-            width: 100%;
-        }
-        a {
-            margin: 0 !important;
-            .btn-buscador {
-                background-color: white;padding: 0.5rem;
-            }
-        }
+
+    .barra-nav,
+    .btn-buscador {
+        padding: 1rem;
+    }
+}
+
+@media (min-width: 991.98px) {
+    ul {
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }
