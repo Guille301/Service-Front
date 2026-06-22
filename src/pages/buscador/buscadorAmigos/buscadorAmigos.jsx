@@ -1,21 +1,42 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Link } from "react-router-dom";
-
-const social = [
-    { id: 1, name: "Juan Pérez", image: "https://picsum.photos/150/100?random=11" },
-    { id: 2, name: "María López", image: "https://picsum.photos/150/100?random=12" },
-    { id: 3, name: "Carlos Gómez", image: "https://picsum.photos/150/100?random=13" },
-    { id: 4, name: "Ana Martínez", image: "https://picsum.photos/150/100?random=14" },
-    { id: 5, name: "Luis Fernández", image: "https://picsum.photos/150/100?random=15" },
-    { id: 6, name: "Sofía Ramírez", image: "https://picsum.photos/150/100?random=16" },
-    { id: 7, name: "Diego Torres", image: "https://picsum.photos/150/100?random=17" },
-    { id: 8, name: "Valentina Ríos", image: "https://picsum.photos/150/100?random=18" },
-    { id: 9, name: "Martín Castro", image: "https://picsum.photos/150/100?random=19" },
-    { id: 10, name: "Camila Herrera", image: "https://picsum.photos/150/100?random=20" },
-];
+import { Link, useSearchParams } from "react-router-dom";
+import { clienteBuscador } from "../../../Service/ClienteApi";
+import { agregarAmigo } from "../../../Service/AmigoApi";
+import { useAuth } from "../../../context/AuthContext";
 
 function BuscadorAmigos() {
+    const { user } = useAuth();
+    const [searchParams] = useSearchParams();
+    const criterio = searchParams.get("criterio") || "";
+
+    const [resultados, setResultados] = useState([]);
+    const [error, setError] = useState(null);
+    const [agregados, setAgregados] = useState([]);
+
+    useEffect(() => {
+        if (!criterio.trim()) {
+            setResultados([]);
+            return;
+        }
+        clienteBuscador(criterio)
+            .then(setResultados)
+            .catch((err) => setError(err.message));
+    }, [criterio]);
+
+    const handleAgregar = async (amigoId) => {
+        if (user?.tipoUsuario !== "cliente") {
+            setError("Iniciá sesión como cliente para agregar amigos.");
+            return;
+        }
+        try {
+            await agregarAmigo(user.id, amigoId);
+            setAgregados((prev) => [...prev, amigoId]);
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
     return (
         <div className="resultados">
             <ul>
@@ -30,23 +51,31 @@ function BuscadorAmigos() {
                 </li>
             </ul>
             <div className="container my-3">
+                {error && <p className="text-danger">{error}</p>}
+                {criterio && resultados.length === 0 && !error && <p>No se encontraron clientes para "{criterio}".</p>}
                 <div className="row">
-                    {social.map((social) => (
-                        <div key={social.id} className="col-12 mb-3">
+                    {resultados
+                        .filter((cliente) => cliente.id !== user?.id)
+                        .map((cliente) => (
+                        <div key={cliente.id} className="col-12 mb-3">
                             <div className="card d-flex flex-row align-items-center p-3">
-                                <Link to="/dashboard/perfil">
+                                <Link to={`/dashboard/perfil/${cliente.id}`}>
                                     <img
-                                        src={social.image}
+                                        src={cliente.fotoPerfil || `https://picsum.photos/150/100?random=${cliente.id}`}
                                         className="rounded me-3"
-                                        alt={`Imagen de ${social.title}`}
+                                        alt={`Imagen de ${cliente.nombre}`}
                                         style={{ width: "150px", height: "100px", objectFit: "cover" }}
                                     />
                                     <div>
-                                        <h5 className="mb-1">{social.name}</h5>
+                                        <h5 className="mb-1">{cliente.nombre}</h5>
                                     </div>
                                 </Link>
-                                <button className="btn btn-primary">
-                                    Agregar
+                                <button
+                                    className="btn btn-primary"
+                                    disabled={agregados.includes(cliente.id)}
+                                    onClick={() => handleAgregar(cliente.id)}
+                                >
+                                    {agregados.includes(cliente.id) ? "Agregado" : "Agregar"}
                                 </button>
                             </div>
                         </div>

@@ -1,25 +1,73 @@
+import { useEffect, useState } from "react";
+import { mostrarSolicitudesDelPrestador, aprobarSolicitud } from "../../Service/SolicitudApi";
+import { useAuth } from "../../context/AuthContext";
+
 const Notificacion = () => {
+    const { user } = useAuth();
+    const [solicitudes, setSolicitudes] = useState([]);
+    const [error, setError] = useState(null);
+
+    const cargar = () => {
+        if (user?.tipoUsuario !== "prestador") return;
+        mostrarSolicitudesDelPrestador(user.id)
+            .then((data) => setSolicitudes(data.filter((s) => s.aprobado === null)))
+            .catch((err) => setError(err.message));
+    };
+
+    useEffect(() => {
+        cargar();
+    }, [user]);
+
+    if (user?.tipoUsuario !== "prestador") {
+        return (
+            <div className="notificacion-posicion">
+                <div className="notificacion-tamaño">
+                    <p>Esta pantalla es para prestadores. Iniciá sesión con tu cuenta de prestador para ver tus solicitudes.</p>
+                </div>
+            </div>
+        );
+    }
+
+    const responder = async (id, aprobado) => {
+        try {
+            await aprobarSolicitud(id, { id, aprobado });
+            cargar();
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    if (error) return <div className="notificacion-posicion"><p className="text-danger">{error}</p></div>;
+
+    if (solicitudes.length === 0) {
+        return (
+            <div className="notificacion-posicion">
+                <div className="notificacion-tamaño">
+                    <p>No tenés solicitudes pendientes.</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="notificacion-posicion">
-            <div className="notificacion-tamaño">
-                <p>El cliente JUAN PEREZ quiere solicitar su servicio de COLOCADOR DE BOMBILLAS. </p>
-                <p>Fecha y hora : Lunes 10 de marzo a las 8:00 P.M.</p>
-                <p>Lugar : Av.italia 1400</p>
-                <p>Datos adicionales : Vivo en un apartamento , numero 365</p>
-                <p>¿Aceptar servicio?</p>
-                <div>
-                    <button className="btn btn-outline-primary respuesta">
-                        Si
-                    </button>
-                    <button className="btn btn-primary respuesta">
-                        No
-                    </button>
+            {solicitudes.map((s) => (
+                <div className="notificacion-tamaño" key={s.id}>
+                    <p>El cliente {s.nombreCliente} quiere solicitar el servicio {s.nombreServicio}.</p>
+                    <p>Fecha y hora: {new Date(s.fechaHora).toLocaleString()}</p>
+                    <p>Lugar: {s.lugar}</p>
+                    <p>Datos adicionales: {s.datos}</p>
+                    <p>¿Aceptar servicio?</p>
+                    <div>
+                        <button className="btn btn-outline-primary respuesta" onClick={() => responder(s.id, true)}>
+                            Si
+                        </button>
+                        <button className="btn btn-primary respuesta" onClick={() => responder(s.id, false)}>
+                            No
+                        </button>
+                    </div>
                 </div>
-                <p>Contactar cliente</p>
-                <button className="btn btn-primary">
-                    Enviar mensaje a cliente
-                </button>
-            </div>
+            ))}
         </div>
     );
 };

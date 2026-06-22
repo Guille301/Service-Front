@@ -1,33 +1,97 @@
-const products = [
-    { id: 1, title: "Servicio 1", description: "Descripción del producto 1", fecha: "10 de diciembre", estado: "En Espera", image: "https://picsum.photos/150/100?random=1" },
-    { id: 2, title: "Servicio 2", description: "Descripción del producto 2", fecha: "20 de mayo", estado: "En Espera", image: "https://picsum.photos/150/100?random=2" },
-    { id: 3, title: "Servicio 3", description: "Descripción del producto 3", fecha: "10 de febrero", estado: "Finalizado", image: "https://picsum.photos/150/100?random=3" },
-];
+import { useEffect, useState } from "react";
+import { mostrarContratadosCliente } from "../../Service/ServicioContratadoApi";
+import { altaComentarioServicio } from "../../Service/ComentariosApi";
+import { useAuth } from "../../context/AuthContext";
+
+const estadoLabel = (estado) => {
+    if (estado === true) return "Finalizado";
+    if (estado === false) return "Rechazado";
+    return "En Espera";
+};
 
 function Contratados() {
+    const { user } = useAuth();
+    const [contratados, setContratados] = useState([]);
+    const [error, setError] = useState(null);
+    const [clasificando, setClasificando] = useState(null);
+    const [contenido, setContenido] = useState("");
+    const [estrellas, setEstrellas] = useState(5);
+
+    useEffect(() => {
+        if (user?.tipoUsuario !== "cliente") return;
+        mostrarContratadosCliente(user.id)
+            .then(setContratados)
+            .catch((err) => setError(err.message));
+    }, [user]);
+
+    const handleClasificar = async (e, servicioId) => {
+        e.preventDefault();
+        try {
+            await altaComentarioServicio({
+                contenido,
+                estrellas: Number(estrellas),
+                servicioId,
+                nombreCliente: user.nombre,
+                clienteId: user.id,
+            });
+            setClasificando(null);
+            setContenido("");
+            setEstrellas(5);
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    if (user?.tipoUsuario !== "cliente") {
+        return <p>Esta pantalla es para clientes. Iniciá sesión con tu cuenta de cliente para ver tus servicios contratados.</p>;
+    }
+
+    if (error) return <p className="text-danger">{error}</p>;
+
     return (
         <div className="container my-3">
+            {contratados.length === 0 && <p>No tenés servicios contratados todavía.</p>}
             <div className="row">
-                {products.map((product) => (
-                    <div key={product.id} className="col-12 mb-3">
+                {contratados.map((c) => (
+                    <div key={c.id} className="col-12 mb-3">
                         <div className="card d-flex flex-row align-items-center p-3">
                             <img
-                                src={product.image}
+                                src={c.fotoServicio && c.fotoServicio.startsWith("http") ? c.fotoServicio : `https://picsum.photos/150/100?random=${c.servicioId}`}
                                 className="rounded me-3"
-                                alt={`Imagen de ${product.title}`}
+                                alt={`Imagen de ${c.nombreServicio}`}
                                 style={{ width: "150px", height: "100px", objectFit: "cover" }}
                             />
                             <div>
-                                <h5 className="mb-1">{product.title}</h5>
-                                <p className="mb-0 text-muted">{product.description}</p>
-                                <p className="mb-0 text-muted">{product.fecha}</p>
-                                <p className="mb-0 text-muted">{product.estado}</p>
+                                <h5 className="mb-1">{c.nombreServicio}</h5>
+                                <p className="mb-0 text-muted">{c.lugar}</p>
+                                <p className="mb-0 text-muted">{new Date(c.fechaHora).toLocaleString()}</p>
+                                <p className="mb-0 text-muted">{estadoLabel(c.estado)}</p>
                             </div>
 
-                            <button disabled={product.estado === "En Espera"} className="btn btn-primary ms-auto">
+                            <button
+                                disabled={c.estado !== true}
+                                className="btn btn-primary ms-auto"
+                                onClick={() => setClasificando(clasificando === c.id ? null : c.id)}
+                            >
                                 Clasificar
                             </button>
                         </div>
+                        {clasificando === c.id && (
+                            <form className="p-3" onSubmit={(e) => handleClasificar(e, c.servicioId)}>
+                                <textarea
+                                    className="form-control mb-2"
+                                    value={contenido}
+                                    onChange={(e) => setContenido(e.target.value)}
+                                    placeholder="Contanos como te fue con el servicio"
+                                />
+                                <select value={estrellas} onChange={(e) => setEstrellas(e.target.value)} className="form-select mb-2" style={{ maxWidth: "150px" }}>
+                                    {[5, 4, 3, 2, 1].map((n) => (
+                                        <option key={n} value={n}>{"★".repeat(n)}</option>
+                                    ))}
+                                </select>
+                                <button type="submit" className="btn btn-primary">Enviar</button>
+                            </form>
+                        )}
                     </div>
                 ))}
             </div>
@@ -36,4 +100,3 @@ function Contratados() {
 }
 
 export default Contratados;
-

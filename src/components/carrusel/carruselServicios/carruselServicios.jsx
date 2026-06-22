@@ -5,10 +5,9 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
 
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchServiciosBelleza,fetchServiciosReparaciones,fetchServiciosMecanicos } from '../../../app/thunks/serviciosThunks';
-
+import { fetchServiciosBelleza, fetchServiciosReparaciones, fetchServiciosMecanicos } from '../../../app/thunks/serviciosThunks';
 
 const styles = {
   carouselContainer: {
@@ -23,184 +22,58 @@ const styles = {
   },
 };
 
-const Carrusel = () => {
+const resolveImagen = (fotoServicio, index) => {
+  if (!fotoServicio) return `https://picsum.photos/300/200?random=${index}`;
+  return fotoServicio.startsWith('http') ? fotoServicio : `data:image/jpeg;base64,${fotoServicio}`;
+};
 
+const CarruselDeCategoria = ({ titulo, servicios }) => (
+  <>
+    <h2>{titulo}</h2>
+    <Swiper
+      spaceBetween={0}
+      slidesPerView={4}
+      navigation
+      autoplay={{ delay: 3000 }}
+      loop={servicios.length > 4}
+      modules={[Navigation, Autoplay]}
+    >
+      {servicios.map((servicio, index) => (
+        <SwiperSlide key={servicio.id}>
+          <Link to={`/dashboard/servicio/${servicio.id}`}>
+            <img
+              src={resolveImagen(servicio.fotoServicio, index)}
+              alt={servicio.nombre}
+              style={styles.slideImage}
+            />
+            <h5>{servicio.nombre}</h5>
+            <p>{servicio.descripcion || 'Descripción no disponible'}</p>
+            <p>$ {servicio.precio}</p>
+          </Link>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  </>
+);
+
+const Carrusel = () => {
   const dispatch = useDispatch();
-  const { belleza,reparaciones,mecanico ,loading, error } = useSelector((state) => state.servicios);
+  const { belleza, reparaciones, mecanico, loading, error } = useSelector((state) => state.servicios);
 
   useEffect(() => {
     dispatch(fetchServiciosBelleza());
-  }, [dispatch]);
-
-  useEffect(() => {
     dispatch(fetchServiciosReparaciones());
-  }, [dispatch]);
-
-  useEffect(() => {
     dispatch(fetchServiciosMecanicos());
   }, [dispatch]);
 
-  if (loading) return <div>Cargando servicios de belleza...</div>;
+  if (loading) return <div>Cargando servicios...</div>;
   if (error) return <div>Error: {error}</div>;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   return (
     <div style={styles.carouselContainer}>
-
-
-
-
-      
-          <h2>Belleza</h2>
-
-          <Swiper
-            spaceBetween={0}
-            slidesPerView={4}
-            navigation
-            autoplay={{ delay: 3000 }}
-            loop={true}
-            modules={[Navigation, Autoplay]}
-          >
-            {belleza.map((servicio, index) => (
-                    <SwiperSlide key={servicio.nombre || index}>
-                      <Link to="/dashboard/servicio">
-                        {servicio.fotoServicio ? (
-                          <img
-                            src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
-                            alt={servicio.nombre}
-                            style={styles.slideImage}
-                          />
-                        ) : (
-                          <img
-                            src={`https://picsum.photos/300/200?random=${index}`}
-                            alt={servicio.nombre}
-                            style={styles.slideImage}
-                          />
-                        )}
-                        <h5>{servicio.nombre}</h5>
-                        <p>{servicio.descripcion || 'Descripción no disponible'}</p>
-                        <p>$ {servicio.precio}/h</p>
-                      </Link>
-                    </SwiperSlide>
-                  ))}
-            </Swiper>
-
-
-            <h2>Reparaciones del hogar</h2>
-      <Swiper
-        spaceBetween={0}
-        slidesPerView={4}
-        navigation
-        autoplay={{ delay: 3000 }}
-        loop={true}
-        modules={[Navigation, Autoplay]}
-      >
-        {reparaciones.map((servicio, index) => ( 
-          <SwiperSlide key={servicio.nombre || index}>
-            <Link to="/dashboard/servicio">
-              {servicio.fotoServicio ? (
-                <img
-                  src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
-                  alt={servicio.nombre}
-                  style={styles.slideImage}
-                />
-              ) : (
-                <img
-                  src={`https://picsum.photos/300/200?random=${index}`}
-                  alt={servicio.nombre}
-                  style={styles.slideImage}
-                />
-              )}
-              <h5>{servicio.nombre}</h5>
-              <p>{servicio.descripcion || 'Descripción no disponible'}</p>
-              <p>$ {servicio.precio}/h</p>
-            </Link>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-
-      <h2>Mecanico</h2>
-      <Swiper
-        spaceBetween={0}
-        slidesPerView={4}
-        navigation
-        autoplay={{ delay: 3000 }}
-        loop={true}
-        modules={[Navigation, Autoplay]}
-      >
-        {mecanico.map((servicio, index) => ( 
-          <SwiperSlide key={servicio.nombre || index}>
-            <Link to="/dashboard/servicio">
-              {servicio.fotoServicio ? (
-                <img
-                  src={`data:image/jpeg;base64,${servicio.fotoServicio}`}
-                  alt={servicio.nombre}
-                  style={styles.slideImage}
-                />
-              ) : (
-                <img
-                  src={`https://picsum.photos/300/200?random=${index}`}
-                  alt={servicio.nombre}
-                  style={styles.slideImage}
-                />
-              )}
-              <h5>{servicio.nombre}</h5>
-              <p>{servicio.descripcion || 'Descripción no disponible'}</p>
-              <p>$ {servicio.precio}/h</p>
-            </Link>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+      <CarruselDeCategoria titulo="Belleza" servicios={belleza} />
+      <CarruselDeCategoria titulo="Reparaciones del hogar" servicios={reparaciones} />
+      <CarruselDeCategoria titulo="Mecanico" servicios={mecanico} />
     </div>
   );
 };

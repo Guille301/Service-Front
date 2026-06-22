@@ -29,11 +29,11 @@ const Dashboard = () => {
             <Route path="mensajes" element={<Mensajes />} />
             <Route path="buscador" element={<BuscadorServicio />} />
             <Route path="contratados" element={<ServiciosContratados />} />
-            <Route path="perfilpro" element={<PerfilPro />} />
-            <Route path="servicio" element={<Servicio />} />
-            <Route path="contratacion" element={<ContratarServicios />} />
+            <Route path="perfilpro/:id" element={<PerfilPro />} />
+            <Route path="servicio/:id" element={<Servicio />} />
+            <Route path="contratacion/:servicioId" element={<ContratarServicios />} />
             <Route path="notificacion" element={<Notificacion />} />
-            <Route path="perfil" element={<PerfilCliente />} />
+            <Route path="perfil/:id" element={<PerfilCliente />} />
             <Route path="social" element={<Social />} />
             <Route path="social/resultados" element={<BuscadorAmigos />} />
           </Routes>

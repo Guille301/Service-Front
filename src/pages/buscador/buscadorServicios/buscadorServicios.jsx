@@ -1,73 +1,76 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { filtroServicios } from "../../../Service/ServiciosApi";
 
-const products = [
-    { id: 1, title: "Producto 1", description: "Descripción del producto 1", image: "https://picsum.photos/150/100?random=1" },
-    { id: 2, title: "Producto 2", description: "Descripción del producto 2", image: "https://picsum.photos/150/100?random=2" },
-    { id: 3, title: "Producto 3", description: "Descripción del producto 3", image: "https://picsum.photos/150/100?random=3" },
-    { id: 4, title: "Producto 4", description: "Descripción del producto 4", image: "https://picsum.photos/150/100?random=4" },
-    { id: 5, title: "Producto 5", description: "Descripción del producto 5", image: "https://picsum.photos/150/100?random=5" },
-    { id: 6, title: "Producto 6", description: "Descripción del producto 6", image: "https://picsum.photos/150/100?random=6" },
-    { id: 7, title: "Producto 7", description: "Descripción del producto 7", image: "https://picsum.photos/150/100?random=7" },
-    { id: 8, title: "Producto 8", description: "Descripción del producto 8", image: "https://picsum.photos/150/100?random=8" },
-    { id: 9, title: "Producto 9", description: "Descripción del producto 9", image: "https://picsum.photos/150/100?random=9" },
-    { id: 10, title: "Producto 10", description: "Descripción del producto 10", image: "https://picsum.photos/150/100?random=10" },
-];
+const ZONAS = ["Montevideo", "Canelones", "Maldonado", "Rivera"];
 
 function Buscador() {
+    const [searchParams] = useSearchParams();
+    const descripcion = searchParams.get("descripcion") || "";
+
+    const [servicios, setServicios] = useState([]);
+    const [zona, setZona] = useState("");
+    const [orden, setOrden] = useState(null); // "asc" | "desc" | null
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        setLoading(true);
+        filtroServicios({ descripcion, zona })
+            .then(setServicios)
+            .catch((err) => setError(err.message))
+            .finally(() => setLoading(false));
+    }, [descripcion, zona]);
+
+    const serviciosOrdenados = [...servicios].sort((a, b) => {
+        if (orden === "asc") return a.precio - b.precio;
+        if (orden === "desc") return b.precio - a.precio;
+        return 0;
+    });
+
     return (
         <div className="resultados">
             <ul>
                 <li>
                     <ul>
                         <li><h3>Precio</h3></li>
-                        <li>De mayor precio</li>
-                        <li>De menor precio</li>
-                    </ul>
-                </li>
-                <li>
-                    <ul>
-                        <li><h3>Antiguedad</h3></li>
-                        <li>1 año</li>
-                        <li>5 años</li>
-                        <li>+10 años</li>
+                        <li><button className="btn btn-link" onClick={() => setOrden("desc")}>De mayor precio</button></li>
+                        <li><button className="btn btn-link" onClick={() => setOrden("asc")}>De menor precio</button></li>
                     </ul>
                 </li>
                 <li>
                     <ul>
                         <li><h3>Ubicación</h3></li>
-                        <li>Montevideo</li>
-                        <li>Canelones</li>
-                        <li>Maldonado</li>
-                        <li>Rivera</li>
-                    </ul>
-                </li>
-                <li>
-                    <ul>
-                        <li><h3>Descripción</h3></li>
-                        <li>A Domicilio</li>
-                        <li>Canelones</li>
-                        <li>Maldonado</li>
-                        <li>Rivera</li>
+                        {ZONAS.map((z) => (
+                            <li key={z}>
+                                <button className="btn btn-link" onClick={() => setZona(zona === z ? "" : z)}>
+                                    {z}{zona === z ? " ✓" : ""}
+                                </button>
+                            </li>
+                        ))}
                     </ul>
                 </li>
             </ul>
             <div className="container my-3">
+                {loading && <p>Cargando servicios...</p>}
+                {error && <p className="text-danger">{error}</p>}
+                {!loading && !error && serviciosOrdenados.length === 0 && <p>No se encontraron servicios.</p>}
                 <div className="row">
-                    {products.map((product) => (
-                        <div key={product.id} className="col-12 mb-3">
+                    {serviciosOrdenados.map((servicio) => (
+                        <div key={servicio.id} className="col-12 mb-3">
                             <div className="card d-flex flex-row align-items-center p-3">
-                                <Link to="/dashboard/servicio" className="d-flex flex-row align-items-center text-decoration-none text-dark">
+                                <Link to={`/dashboard/servicio/${servicio.id}`} className="d-flex flex-row align-items-center text-decoration-none text-dark">
                                     <img
-                                        src={product.image}
+                                        src={servicio.fotoServicio && servicio.fotoServicio.startsWith("http") ? servicio.fotoServicio : `https://picsum.photos/150/100?random=${servicio.id}`}
                                         className="rounded me-3"
-                                        alt={`Imagen de ${product.title}`}
+                                        alt={`Imagen de ${servicio.nombre}`}
                                         style={{ width: "150px", height: "100px", objectFit: "cover" }}
                                     />
                                     <div>
-                                        <h5 className="mb-1">{product.title}</h5>
-                                        <p className="mb-0 text-muted">{product.description}</p>
+                                        <h5 className="mb-1">{servicio.nombre}</h5>
+                                        <p className="mb-0 text-muted">{servicio.descripcion}</p>
+                                        <p className="mb-0 text-muted">$ {servicio.precio}</p>
                                     </div>
                                 </Link>
                             </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
@@ -6,6 +6,8 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
+import { listarAmigosRecomendados } from "../../../Service/AmigoApi";
+import { useAuth } from "../../../context/AuthContext";
 
 const styles = {
     carouselContainer: {
@@ -21,45 +23,44 @@ const styles = {
     },
 };
 
-const social = [
-    { id: 1, name: "Juan Pérez", image: "https://picsum.photos/150/100?random=11" },
-    { id: 2, name: "María López", image: "https://picsum.photos/150/100?random=12" },
-    { id: 3, name: "Carlos Gómez", image: "https://picsum.photos/150/100?random=13" },
-    { id: 4, name: "Ana Martínez", image: "https://picsum.photos/150/100?random=14" },
-    { id: 5, name: "Luis Fernández", image: "https://picsum.photos/150/100?random=15" },
-    { id: 6, name: "Sofía Ramírez", image: "https://picsum.photos/150/100?random=16" },
-    { id: 7, name: "Diego Torres", image: "https://picsum.photos/150/100?random=17" },
-    { id: 8, name: "Valentina Ríos", image: "https://picsum.photos/150/100?random=18" },
-    { id: 9, name: "Martín Castro", image: "https://picsum.photos/150/100?random=19" },
-    { id: 10, name: "Camila Herrera", image: "https://picsum.photos/150/100?random=20" },
-];
-
 function CarruselAmigos() {
+    const { user } = useAuth();
+    const [recomendados, setRecomendados] = useState([]);
+
+    useEffect(() => {
+        if (user?.tipoUsuario !== "cliente") return;
+        listarAmigosRecomendados(user.id)
+            .then(setRecomendados)
+            .catch((err) => console.error("Error al listar amigos recomendados:", err.message));
+    }, [user]);
+
+    if (recomendados.length === 0) return null;
+
     return (
         <div style={styles.carouselContainer}>
             <div className="carrusel-social">
                 <h2>Personas que quizas conozcas</h2>
-                <Link to="/social">Conocer más...</Link>
+                <Link to="/dashboard/social">Conocer más...</Link>
             </div>
             <Swiper
                 spaceBetween={10}
                 slidesPerView={4}
                 navigation
                 autoplay={{ delay: 3000 }}
-                loop={true}
+                loop={recomendados.length > 4}
                 modules={[Navigation, Autoplay]}
             >
-                {social.map(person => (
-                    <SwiperSlide className="contenedor-social" key={person.id}>
-                        <Link to="/perfil">
+                {recomendados.map(persona => (
+                    <SwiperSlide className="contenedor-social" key={persona.amigoId}>
+                        <Link to={`/dashboard/perfil/${persona.amigoId}`}>
                             <img
-                                src={person.image}
+                                src={persona.fotoPerfil || "https://picsum.photos/150/100?random=" + persona.amigoId}
                                 className="me-3"
-                                alt={`Imagen de ${person.name}`}
+                                alt={`Imagen de ${persona.nombre}`}
                                 style={styles.slideImage}
                             />
                             <div>
-                                <h5 className="mb-1">{person.name}</h5>
+                                <h5 className="mb-1">{persona.nombre}</h5>
                             </div>
                         </Link>
                     </SwiperSlide>

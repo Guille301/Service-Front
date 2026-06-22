@@ -1,19 +1,16 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import amigos from '../../assets/amigos.png'
+import { listarAmigosPropios, listarAmigosRecomendados, agregarAmigo } from "../../Service/AmigoApi";
+import { useAuth } from "../../context/AuthContext";
 
 const styles = {
-    carouselContainer: {
-        width: '100%',
-        maxWidth: '50vw',
-        margin: '0 auto',
-    },
     slideImage: {
         width: '250px',
         height: '250px',
@@ -22,91 +19,103 @@ const styles = {
     },
 };
 
-const social = [
-    { id: 1, name: "Juan Pérez", image: "https://picsum.photos/150/100?random=11" },
-    { id: 2, name: "María López", image: "https://picsum.photos/150/100?random=12" },
-    { id: 3, name: "Carlos Gómez", image: "https://picsum.photos/150/100?random=13" },
-    { id: 4, name: "Ana Martínez", image: "https://picsum.photos/150/100?random=14" },
-    { id: 5, name: "Luis Fernández", image: "https://picsum.photos/150/100?random=15" },
-    { id: 6, name: "Sofía Ramírez", image: "https://picsum.photos/150/100?random=16" },
-    { id: 7, name: "Diego Torres", image: "https://picsum.photos/150/100?random=17" },
-    { id: 8, name: "Valentina Ríos", image: "https://picsum.photos/150/100?random=18" },
-    { id: 9, name: "Martín Castro", image: "https://picsum.photos/150/100?random=19" },
-    { id: 10, name: "Camila Herrera", image: "https://picsum.photos/150/100?random=20" },
-];
-
-const recomendados = [
-    { id: 1, name: "Tito Pérez", image: "https://picsum.photos/150/100?random=1" },
-    { id: 2, name: "Pepe López", image: "https://picsum.photos/150/100?random=2" },
-    { id: 3, name: "Carla Gómez", image: "https://picsum.photos/150/100?random=3" },
-    { id: 4, name: "Josema Martínez", image: "https://picsum.photos/150/100?random=4" },
-    { id: 5, name: "Mica Fernández", image: "https://picsum.photos/150/100?random=5" },
-    { id: 6, name: "Juansito Ramírez", image: "https://picsum.photos/150/100?random=6" },
-    { id: 7, name: "Lala Torres", image: "https://picsum.photos/150/100?random=7" },
-    { id: 8, name: "Valen Ríos", image: "https://picsum.photos/150/100?random=8" },
-    { id: 9, name: "Martu Castro", image: "https://picsum.photos/150/100?random=9" },
-    { id: 10, name: "Lorenzo Herrera", image: "https://picsum.photos/150/100?random=10" },
-];
-
 function Social() {
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const [criterio, setCriterio] = useState("");
+    const [propios, setPropios] = useState([]);
+    const [recomendados, setRecomendados] = useState([]);
+    const [error, setError] = useState(null);
+
+    const cargar = () => {
+        if (user?.tipoUsuario !== "cliente") return;
+        listarAmigosPropios(user.id).then(setPropios).catch((err) => setError(err.message));
+        listarAmigosRecomendados(user.id).then(setRecomendados).catch((err) => setError(err.message));
+    };
+
+    useEffect(() => {
+        cargar();
+    }, [user]);
+
+    const handleBuscar = (e) => {
+        e.preventDefault();
+        navigate(`/dashboard/social/resultados?criterio=${encodeURIComponent(criterio)}`);
+    };
+
+    const handleAgregar = async (amigoId) => {
+        try {
+            await agregarAmigo(user.id, amigoId);
+            cargar();
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    if (user?.tipoUsuario !== "cliente") {
+        return <p>Esta pantalla es para clientes. Iniciá sesión con tu cuenta de cliente para ver y agregar amigos.</p>;
+    }
+
     return (
         <div className="social">
-            <form className="d-flex" role="search">
-                <input className="form-control me-2" type="search" placeholder="Busca a un amigo" aria-label="Search" />
-                <Link to="/dashboard/social/resultados"><button className="btn btn-outline-success" type="submit">Buscar</button></Link>
+            <form className="d-flex" role="search" onSubmit={handleBuscar}>
+                <input
+                    className="form-control me-2"
+                    type="search"
+                    placeholder="Busca a un amigo"
+                    aria-label="Search"
+                    value={criterio}
+                    onChange={(e) => setCriterio(e.target.value)}
+                />
+                <button className="btn btn-outline-success" type="submit">Buscar</button>
             </form>
+            {error && <p className="text-danger">{error}</p>}
+
             <h2 className="h2-tus-amigos">Tus amigos</h2>
-            <Swiper
-                spaceBetween={10}
-                slidesPerView={4}
-                navigation
-                autoplay={{ delay: 3000 }}
-                loop={true}
-                modules={[Navigation, Autoplay]}
-            >
-                {social.map(person => (
-                    <SwiperSlide className="contenedor-social" key={person.id}>
-                        <Link to="/dashboard/perfil">
-                            <img
-                                src={person.image}
-                                className="me-3"
-                                alt={`Imagen de ${person.name}`}
-                                style={styles.slideImage}
-                            />
-                            <div>
-                                <h5 className="mb-1">{person.name}</h5>
-                            </div>
-                        </Link>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
+            {propios.length === 0 ? (
+                <p>Todavía no tenés amigos agregados.</p>
+            ) : (
+                <Swiper spaceBetween={10} slidesPerView={4} navigation autoplay={{ delay: 3000 }} loop={propios.length > 4} modules={[Navigation, Autoplay]}>
+                    {propios.map(persona => (
+                        <SwiperSlide className="contenedor-social" key={persona.id}>
+                            <Link to={`/dashboard/perfil/${persona.amigoId}`}>
+                                <img
+                                    src={persona.fotoPerfil || `https://picsum.photos/150/100?random=${persona.amigoId}`}
+                                    className="me-3"
+                                    alt={`Imagen de ${persona.nombre}`}
+                                    style={styles.slideImage}
+                                />
+                                <div>
+                                    <h5 className="mb-1">{persona.nombre}</h5>
+                                </div>
+                            </Link>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            )}
 
             <h2 className="h2-tus-amigos">Amigos recomendados</h2>
-            <Swiper
-                spaceBetween={10}
-                slidesPerView={4}
-                navigation
-                autoplay={{ delay: 3000 }}
-                loop={true}
-                modules={[Navigation, Autoplay]}
-            >
-                {recomendados.map(person => (
-                    <SwiperSlide className="contenedor-social" key={person.id}>
-                        <Link to="/dashboard/perfil">
-                            <img
-                                src={person.image}
-                                className="me-3"
-                                alt={`Imagen de ${person.name}`}
-                                style={styles.slideImage}
-                            />
-                            <div>
-                                <h5 className="mb-1">{person.name}</h5>
-                            </div>
-                        </Link>
-                        <button className="btn btn-outline-primary btn-agregar" type="submit">Agregar</button>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
+            {recomendados.length === 0 ? (
+                <p>No hay recomendaciones por ahora.</p>
+            ) : (
+                <Swiper spaceBetween={10} slidesPerView={4} navigation autoplay={{ delay: 3000 }} loop={recomendados.length > 4} modules={[Navigation, Autoplay]}>
+                    {recomendados.map(persona => (
+                        <SwiperSlide className="contenedor-social" key={persona.amigoId}>
+                            <Link to={`/dashboard/perfil/${persona.amigoId}`}>
+                                <img
+                                    src={persona.fotoPerfil || `https://picsum.photos/150/100?random=${persona.amigoId}`}
+                                    className="me-3"
+                                    alt={`Imagen de ${persona.nombre}`}
+                                    style={styles.slideImage}
+                                />
+                                <div>
+                                    <h5 className="mb-1">{persona.nombre}</h5>
+                                </div>
+                            </Link>
+                            <button className="btn btn-outline-primary btn-agregar" type="button" onClick={() => handleAgregar(persona.amigoId)}>Agregar</button>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            )}
             <img src={amigos} alt="¿Por que buscar amigos?" />
         </div>
     );

@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { useDispatch } from "react-redux";
-import { altaCliente } from "../../app/thunks/clienteThunks"; // Importar el thunk
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const Register = () => {
-    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const { isAuthenticated, registrarCliente, registrarPrestador } = useAuth();
+
+    const [tipoUsuario, setTipoUsuario] = useState("cliente"); // "cliente" | "prestador"
+    const [enviando, setEnviando] = useState(false);
 
     // Estado para los datos del formulario
     const [formData, setFormData] = useState({
@@ -14,11 +18,17 @@ const Register = () => {
         sexo: "",
         ciudad: "",
         barrio: "",
+        descripcion: "",
         contrasena: "",
         confirmPassword: "",
         fechaDeNacimiento: "",
         fotoPerfil: null,
     });
+
+    // Si ya hay una sesion valida, no tiene sentido mostrar el form de registro.
+    if (isAuthenticated) {
+        return <Navigate to="/dashboard" replace />;
+    }
 
     // Manejar cambios en los inputs
     const handleChange = (e) => {
@@ -39,10 +49,26 @@ const Register = () => {
             return;
         }
 
-        // Llamar al thunk para dar de alta al cliente
+        if (tipoUsuario === "prestador" && !formData.descripcion.trim()) {
+            alert("Contanos a que te dedicás (descripción)");
+            return;
+        }
+
+        // El backend espera un string (url o base64) para fotoPerfil, no un File.
+        const fotoPerfilBase64 = formData.fotoPerfil
+            ? await new Promise((resolve, reject) => {
+                  const reader = new FileReader();
+                  reader.onload = () => resolve(reader.result);
+                  reader.onerror = reject;
+                  reader.readAsDataURL(formData.fotoPerfil);
+              })
+            : "";
+
+        setEnviando(true);
         try {
-            await dispatch(
-                altaCliente(
+            if (tipoUsuario === "cliente") {
+                // registrarCliente ya deja la sesion (token) guardada si sale bien.
+                await registrarCliente(
                     formData.nombre,
                     formData.email,
                     formData.celular,
@@ -51,12 +77,27 @@ const Register = () => {
                     formData.barrio,
                     formData.contrasena,
                     formData.fechaDeNacimiento,
-                    formData.fotoPerfil
-                )
-            );
-            alert("Cliente registrado exitosamente");
+                    fotoPerfilBase64
+                );
+            } else {
+                await registrarPrestador({
+                    nombre: formData.nombre,
+                    email: formData.email,
+                    contra: formData.contrasena,
+                    celular: Number(formData.celular),
+                    sexo: formData.sexo,
+                    ciudad: formData.ciudad,
+                    barrio: formData.barrio,
+                    descripcion: formData.descripcion,
+                    fechaDeNacimiento: new Date(formData.fechaDeNacimiento).toISOString(),
+                    fotoPerfil: fotoPerfilBase64,
+                });
+            }
+            navigate("/dashboard");
         } catch (error) {
-            alert("Error al registrar el cliente: " + error);
+            alert("Error al registrarse: " + (error.message || error));
+        } finally {
+            setEnviando(false);
         }
     };
 
@@ -64,6 +105,22 @@ const Register = () => {
         <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light px-3">
             <div className="card p-4 shadow w-100" style={{ maxWidth: "30rem" }}>
                 <h3 className="text-center mb-4">Registrarse</h3>
+                <div className="btn-group w-100 mb-4" role="group">
+                    <button
+                        type="button"
+                        className={`btn ${tipoUsuario === "cliente" ? "btn-primary" : "btn-outline-primary"}`}
+                        onClick={() => setTipoUsuario("cliente")}
+                    >
+                        Soy cliente
+                    </button>
+                    <button
+                        type="button"
+                        className={`btn ${tipoUsuario === "prestador" ? "btn-primary" : "btn-outline-primary"}`}
+                        onClick={() => setTipoUsuario("prestador")}
+                    >
+                        Soy prestador
+                    </button>
+                </div>
                 <form onSubmit={handleSubmit}>
                     <div className="mb-3">
                         <label htmlFor="nombre" className="form-label">Nombre</label>
@@ -140,6 +197,19 @@ const Register = () => {
                             required
                         />
                     </div>
+                    {tipoUsuario === "prestador" && (
+                        <div className="mb-3">
+                            <label htmlFor="descripcion" className="form-label">¿A qué te dedicás?</label>
+                            <textarea
+                                className="form-control"
+                                id="descripcion"
+                                placeholder="Ej: Electricista con 10 años de experiencia"
+                                value={formData.descripcion}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    )}
                     <div className="mb-3">
                         <label htmlFor="contrasena" className="form-label">Contraseña</label>
                         <input
@@ -183,10 +253,11 @@ const Register = () => {
                             id="fotoPerfil"
                             accept="image/*"
                             onChange={handleChange}
-                            
                         />
                     </div>
-                    <button type="submit" className="btn btn-primary w-100">Registrarse</button>
+                    <button type="submit" className="btn btn-primary w-100" disabled={enviando}>
+                        {enviando ? "Registrando..." : "Registrarse"}
+                    </button>
                 </form>
             </div>
         </div>
