@@ -1,10 +1,8 @@
 @import "../src/layout/header/_header.scss";
-@import "../src/layout/footer/_footer.scss";
 @import "../src/layout/main/_main.scss";
 @import "../src/pages/registro/registro.scss";
 @import "../src/pages/mensajes/mensajes.scss";
 @import "../src/pages/login/login.scss";
-@import "../src/pages/buscador/buscadorServicios/buscadorServicios.scss";
 @import "../src/pages/serviciosContratados/contratados.scss";
 @import "../src/components/carrusel/carruselServicios/carruselServicios.scss";
 @import "../src/pages/servicio/servicio.scss";

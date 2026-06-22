@@ -206,8 +206,10 @@ const Register = () => {
                                 placeholder="Ej: Electricista con 10 años de experiencia"
                                 value={formData.descripcion}
                                 onChange={handleChange}
+                                maxLength={100}
                                 required
                             />
+                            <div className="form-text text-end">{formData.descripcion.length}/100</div>
                         </div>
                     )}
                     <div className="mb-3">

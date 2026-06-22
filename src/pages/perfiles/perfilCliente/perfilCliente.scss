@@ -1,18 +1,21 @@
-.perfil-posicion {
+.contenedor-perfilcliente {
+  background-color: white;
+  margin: auto;
+  padding: 1rem;
+  width: 40%;
+  .perfil-header {
     display: flex;
-    justify-content: center;
-
-    .perfil-tamaño {
-        border-radius: 8px;
-        display: flex;
-        gap: 1rem;
-        background-color: white;
-        padding: 1rem;
-        width: 80%;
-
-        img {
-            width: 500px;
-            border-radius: 50%;
-        }
+    gap: 0.5rem;
+    img, .avatar-generico {
+      width: 40%;
+      border-radius: 50%;
     }
+    div {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .avatar-generico {
+    color: #adb5bd;
+  }
 }

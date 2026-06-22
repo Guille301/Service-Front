@@ -5,9 +5,8 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
 
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchServiciosBelleza, fetchServiciosReparaciones, fetchServiciosMecanicos } from '../../../app/thunks/serviciosThunks';
+import { useEffect, useState } from 'react';
+import { filtroServicios } from '../../../Service/ServiciosApi';
 
 const styles = {
   carouselContainer: {
@@ -27,11 +26,23 @@ const resolveImagen = (fotoServicio, index) => {
   return fotoServicio.startsWith('http') ? fotoServicio : `data:image/jpeg;base64,${fotoServicio}`;
 };
 
+// Junta los servicios por su categoria real (la que escribio el prestador al publicarlos)
+// y devuelve los grupos ordenados alfabeticamente por nombre de categoria.
+const agruparPorCategoria = (servicios) => {
+  const grupos = new Map();
+  for (const servicio of servicios) {
+    const categoria = (servicio.categorias || 'Otros').trim() || 'Otros';
+    if (!grupos.has(categoria)) grupos.set(categoria, []);
+    grupos.get(categoria).push(servicio);
+  }
+  return [...grupos.entries()].sort(([a], [b]) => a.localeCompare(b));
+};
+
 const CarruselDeCategoria = ({ titulo, servicios }) => (
   <>
     <h2>{titulo}</h2>
     <Swiper
-      spaceBetween={0}
+      spaceBetween={24}
       slidesPerView={4}
       navigation
       autoplay={{ delay: 3000 }}
@@ -57,23 +68,26 @@ const CarruselDeCategoria = ({ titulo, servicios }) => (
 );
 
 const Carrusel = () => {
-  const dispatch = useDispatch();
-  const { belleza, reparaciones, mecanico, loading, error } = useSelector((state) => state.servicios);
+  const [categorias, setCategorias] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    dispatch(fetchServiciosBelleza());
-    dispatch(fetchServiciosReparaciones());
-    dispatch(fetchServiciosMecanicos());
-  }, [dispatch]);
+    filtroServicios({})
+      .then((servicios) => setCategorias(agruparPorCategoria(servicios)))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   if (loading) return <div>Cargando servicios...</div>;
   if (error) return <div>Error: {error}</div>;
+  if (categorias.length === 0) return <div>Todavía no hay servicios publicados.</div>;
 
   return (
     <div style={styles.carouselContainer}>
-      <CarruselDeCategoria titulo="Belleza" servicios={belleza} />
-      <CarruselDeCategoria titulo="Reparaciones del hogar" servicios={reparaciones} />
-      <CarruselDeCategoria titulo="Mecanico" servicios={mecanico} />
+      {categorias.map(([categoria, servicios]) => (
+        <CarruselDeCategoria key={categoria} titulo={categoria} servicios={servicios} />
+      ))}
     </div>
   );
 };

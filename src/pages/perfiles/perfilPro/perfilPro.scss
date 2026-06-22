@@ -9,16 +9,35 @@
   margin: auto;
   padding: 1rem;
   width: 40%;
-  div {
+  .perfil-header {
     display: flex;
     gap: 0.5rem;
-    img{
+    img, .avatar-generico {
       width: 40%;
       border-radius: 50%;
     }
     div {
       display: flex;
       flex-direction: column;
+    }
+  }
+  .avatar-generico {
+    color: #adb5bd;
+  }
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 0;
     }
   }
   .comentarios {

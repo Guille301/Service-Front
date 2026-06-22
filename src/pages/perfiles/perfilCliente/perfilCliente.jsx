@@ -58,14 +58,21 @@ const Perfil = () => {
         }
     };
 
-    if (error) return <div className="perfil-posicion"><p className="text-danger">{error}</p></div>;
-    if (!cliente) return <div className="perfil-posicion"><p>Cargando...</p></div>;
+    if (error) return <div className="contenedor-perfilcliente"><p className="text-danger">{error}</p></div>;
+    if (!cliente) return <div className="contenedor-perfilcliente"><p>Cargando...</p></div>;
 
     return (
-        <div className="perfil-posicion">
-            <div className="perfil-tamaño">
-                <img src={cliente.fotoPerfil || "https://w7.pngwing.com/pngs/122/453/png-transparent-computer-icons-user-profile-avatar-female-profile-heroes-head-woman.png"} alt="" />
-                <div className="perfil-datos">
+        <div className="contenedor-perfilcliente">
+            <div className="perfil-header">
+                {cliente.fotoPerfil ? (
+                    <img src={cliente.fotoPerfil} alt="" />
+                ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="avatar-generico">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                        <path fillRule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                    </svg>
+                )}
+                <div>
                     {editando ? (
                         <form onSubmit={handleGuardar}>
                             <input className="form-control mb-2" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} />
@@ -77,12 +84,11 @@ const Perfil = () => {
                         </form>
                     ) : (
                         <>
-                            <p>Nombre: {cliente.nombre}</p>
-                            <p>Zona: {cliente.barrio}, {cliente.ciudad}</p>
-                            <p>Sexo: {cliente.sexo}</p>
-                            <p>Edad: {calcularEdad(cliente.fechaDeNacimiento)}</p>
+                            <h2>{cliente.nombre}</h2>
+                            <h3>Zona: {cliente.barrio}, {cliente.ciudad}</h3>
+                            <h3>Sexo: {cliente.sexo} — Edad: {calcularEdad(cliente.fechaDeNacimiento)}</h3>
                             {esPerfilPropio && (
-                                <button className="btn btn-primary" onClick={() => setEditando(true)}>
+                                <button className="btn btn-primary btn-sm" onClick={() => setEditando(true)}>
                                     Editar Perfil
                                 </button>
                             )}
