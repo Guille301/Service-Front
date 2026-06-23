@@ -4,6 +4,11 @@
     flex-wrap: wrap;
     gap: 1rem;
 
+    > .fila-volver {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
 
     .notificacion-tamaño {
         background-color: white;

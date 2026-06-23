@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { mostrarContratadosCliente } from "../../Service/ServicioContratadoApi";
 import { altaComentarioServicio } from "../../Service/ComentariosApi";
 import { useAuth } from "../../context/AuthContext";
+import BotonVolver from "../../components/BotonVolver";
 
 const estadoLabel = (estado) => {
     if (estado === true) return "Finalizado";
@@ -43,13 +44,19 @@ function Contratados() {
     };
 
     if (user?.tipoUsuario !== "cliente") {
-        return <p>Esta pantalla es para clientes. Iniciá sesión con tu cuenta de cliente para ver tus servicios contratados.</p>;
+        return (
+            <div className="container my-3">
+                <BotonVolver />
+                <p>Esta pantalla es para clientes. Iniciá sesión con tu cuenta de cliente para ver tus servicios contratados.</p>
+            </div>
+        );
     }
 
-    if (error) return <p className="text-danger">{error}</p>;
+    if (error) return <div className="container my-3"><BotonVolver /><p className="text-danger">{error}</p></div>;
 
     return (
         <div className="container my-3">
+            <BotonVolver />
             {contratados.length === 0 && <p>No tenés servicios contratados todavía.</p>}
             <div className="row">
                 {contratados.map((c) => (

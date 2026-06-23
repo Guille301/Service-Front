@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { mostrarServicioCompleto } from "../../Service/ServiciosApi";
 import { altaComentarioServicio } from "../../Service/ComentariosApi";
 import { useAuth } from "../../context/AuthContext";
+import BotonVolver from "../../components/BotonVolver";
 
 function Servicio() {
     const { user } = useAuth();
@@ -45,11 +46,12 @@ function Servicio() {
         }
     };
 
-    if (error) return <div className="contenedor-servicio"><p className="text-danger">{error}</p></div>;
-    if (!servicio) return <div className="contenedor-servicio"><p>Cargando...</p></div>;
+    if (error) return <div className="contenedor-servicio"><BotonVolver /><p className="text-danger">{error}</p></div>;
+    if (!servicio) return <div className="contenedor-servicio"><BotonVolver /><p>Cargando...</p></div>;
 
     return (
         <div className="contenedor-servicio">
+            <BotonVolver />
             <div className="posicion-servicio">
                 <div className="posicion-titulo">
                     <img src={servicio.imagenesDeTrabajosSimilares && servicio.imagenesDeTrabajosSimilares.startsWith("http") ? servicio.imagenesDeTrabajosSimilares : "https://picsum.photos/300/200?random=3"} />

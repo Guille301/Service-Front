@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import BotonVolver from "../../components/BotonVolver";
 
 const Register = () => {
     const navigate = useNavigate();
@@ -104,6 +105,7 @@ const Register = () => {
     return (
         <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light px-3">
             <div className="card p-4 shadow w-100" style={{ maxWidth: "30rem" }}>
+                <BotonVolver />
                 <h3 className="text-center mb-4">Registrarse</h3>
                 <div className="btn-group w-100 mb-4" role="group">
                     <button

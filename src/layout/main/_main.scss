@@ -1,0 +1,27 @@
+.boton-volver {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    flex: 0 0 auto;
+    gap: 0.3rem;
+    margin: 0.5rem 0;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #32a6db;
+    border-radius: 50px;
+    background-color: white;
+    color: #32a6db;
+    font-weight: 600;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s;
+
+    svg {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+.boton-volver:hover {
+    background-color: #32a6db;
+    color: white;
+}

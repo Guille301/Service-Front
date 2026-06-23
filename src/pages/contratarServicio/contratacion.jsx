@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { mostrarServicioCompleto } from "../../Service/ServiciosApi";
 import { altaSolicitud } from "../../Service/SolicitudApi";
 import { useAuth } from "../../context/AuthContext";
+import BotonVolver from "../../components/BotonVolver";
 
 const Contratacion = () => {
     const { user } = useAuth();
@@ -44,12 +45,13 @@ const Contratacion = () => {
         }
     };
 
-    if (error) return <div className="contratacion-posicion"><p className="text-danger">{error}</p></div>;
-    if (!servicio) return <div className="contratacion-posicion"><p>Cargando...</p></div>;
+    if (error) return <div className="contratacion-posicion"><BotonVolver /><p className="text-danger">{error}</p></div>;
+    if (!servicio) return <div className="contratacion-posicion"><BotonVolver /><p>Cargando...</p></div>;
 
     return (
         <div className="contratacion-posicion">
             <div className="contratacion-tamaño">
+                <BotonVolver />
                 <div className="contratacion-detalles">
                     <h3>{servicio.nombre}</h3>
                     <div>

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { mostrarPerfilPrestador, editarPrestador } from "../../../Service/PrestadorApi";
 import { altaComentarioPrestador } from "../../../Service/ComentariosApi";
 import { useAuth } from "../../../context/AuthContext";
+import BotonVolver from "../../../components/BotonVolver";
 
 function PerfilPro() {
     const { user } = useAuth();
@@ -76,11 +77,12 @@ function PerfilPro() {
         }
     };
 
-    if (error) return <div className="contenedor-perfilpro"><p className="text-danger">{error}</p></div>;
-    if (!prestador) return <div className="contenedor-perfilpro"><p>Cargando...</p></div>;
+    if (error) return <div className="contenedor-perfilpro"><BotonVolver /><p className="text-danger">{error}</p></div>;
+    if (!prestador) return <div className="contenedor-perfilpro"><BotonVolver /><p>Cargando...</p></div>;
 
     return (
         <div className="contenedor-perfilpro">
+            <BotonVolver />
             <div className="perfil-header">
                 {prestador.fotoPerfil ? (
                     <img src={prestador.fotoPerfil} alt="" />

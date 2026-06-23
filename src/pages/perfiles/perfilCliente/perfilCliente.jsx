@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { mostrarPerfilCliente, editarCliente } from "../../../Service/ClienteApi";
 import { useAuth } from "../../../context/AuthContext";
+import BotonVolver from "../../../components/BotonVolver";
 
 const calcularEdad = (fechaIso) => {
     const nacimiento = new Date(fechaIso);
@@ -58,11 +59,12 @@ const Perfil = () => {
         }
     };
 
-    if (error) return <div className="contenedor-perfilcliente"><p className="text-danger">{error}</p></div>;
-    if (!cliente) return <div className="contenedor-perfilcliente"><p>Cargando...</p></div>;
+    if (error) return <div className="contenedor-perfilcliente"><BotonVolver /><p className="text-danger">{error}</p></div>;
+    if (!cliente) return <div className="contenedor-perfilcliente"><BotonVolver /><p>Cargando...</p></div>;
 
     return (
         <div className="contenedor-perfilcliente">
+            <BotonVolver />
             <div className="perfil-header">
                 {cliente.fotoPerfil ? (
                     <img src={cliente.fotoPerfil} alt="" />

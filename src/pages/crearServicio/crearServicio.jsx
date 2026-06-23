@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { altaServicio, filtroServicios } from "../../Service/ServiciosApi";
 import { useAuth } from "../../context/AuthContext";
+import BotonVolver from "../../components/BotonVolver";
 
 const CrearServicio = () => {
     const { user } = useAuth();
@@ -23,7 +24,12 @@ const CrearServicio = () => {
     }, []);
 
     if (user?.tipoUsuario !== "prestador") {
-        return <p>Esta pantalla es para prestadores. Iniciá sesión con tu cuenta de prestador para publicar un servicio.</p>;
+        return (
+            <div className="d-flex flex-column align-items-start min-vh-100 bg-light px-3 pt-3">
+                <BotonVolver />
+                <p>Esta pantalla es para prestadores. Iniciá sesión con tu cuenta de prestador para publicar un servicio.</p>
+            </div>
+        );
     }
 
     const handleChange = (e) => {
@@ -48,7 +54,7 @@ const CrearServicio = () => {
         try {
             await altaServicio({
                 nombre: form.nombre,
-                precio: Math.round(Number(form.precio)),
+                precio: Number(form.precio),
                 descripcion: form.descripcion,
                 imagenBase64,
                 prestadorId: user.id,
@@ -65,6 +71,7 @@ const CrearServicio = () => {
     return (
         <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light px-3">
             <div className="card p-4 shadow w-100" style={{ maxWidth: "30rem" }}>
+                <BotonVolver />
                 <h3 className="text-center mb-4">Publicar un servicio</h3>
                 {error && <div className="alert alert-danger">{error}</div>}
                 <form onSubmit={handleSubmit}>
@@ -106,7 +113,7 @@ const CrearServicio = () => {
                             className="form-control"
                             id="precio"
                             min="0"
-                            step="1"
+                            step="0.01"
                             value={form.precio}
                             onChange={handleChange}
                             required
