@@ -12,15 +12,17 @@ import { useAuth } from "../../../context/AuthContext";
 const styles = {
     carouselContainer: {
         width: '100%',
-        maxWidth: '50vw',
+        maxWidth: '1100px',
         margin: '0 auto',
+        padding: '0 1rem',
     },
-    slideImage: {
-        width: '250px',
-        height: '250px',
-        objectFit: 'cover',
-        borderRadius: '50%',
-    },
+};
+
+// Menos slides por vista en pantallas chicas, para que no queden apretadas.
+const breakpointsAmigos = {
+    0: { slidesPerView: 2, spaceBetween: 8 },
+    576: { slidesPerView: 3, spaceBetween: 10 },
+    992: { slidesPerView: 4, spaceBetween: 10 },
 };
 
 function CarruselAmigos() {
@@ -43,8 +45,7 @@ function CarruselAmigos() {
                 <Link to="/dashboard/social">Conocer más...</Link>
             </div>
             <Swiper
-                spaceBetween={10}
-                slidesPerView={4}
+                breakpoints={breakpointsAmigos}
                 navigation
                 autoplay={{ delay: 3000 }}
                 loop={recomendados.length > 4}
@@ -55,9 +56,8 @@ function CarruselAmigos() {
                         <Link to={`/dashboard/perfil/${persona.amigoId}`}>
                             <img
                                 src={persona.fotoPerfil || "https://picsum.photos/150/100?random=" + persona.amigoId}
-                                className="me-3"
+                                className="me-3 avatar-amigo"
                                 alt={`Imagen de ${persona.nombre}`}
-                                style={styles.slideImage}
                             />
                             <div>
                                 <h5 className="mb-1">{persona.nombre}</h5>

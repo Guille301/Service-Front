@@ -8,11 +8,14 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { filtroServicios } from '../../../Service/ServiciosApi';
 
+const UMBRAL_CARRUSEL_PROPIO = 4;
+
 const styles = {
   carouselContainer: {
     width: '100%',
-    maxWidth: '50vw',
+    maxWidth: '1100px',
     margin: '0 auto',
+    padding: '0 1rem',
   },
   slideImage: {
     width: '100%',
@@ -21,13 +24,20 @@ const styles = {
   },
 };
 
+// Menos slides por vista en pantallas chicas, para que no queden apretadas.
+const breakpointsServicios = {
+  0: { slidesPerView: 1, spaceBetween: 16 },
+  576: { slidesPerView: 2, spaceBetween: 16 },
+  768: { slidesPerView: 3, spaceBetween: 20 },
+  992: { slidesPerView: 4, spaceBetween: 24 },
+};
+
 const resolveImagen = (fotoServicio, index) => {
   if (!fotoServicio) return `https://picsum.photos/300/200?random=${index}`;
   return fotoServicio.startsWith('http') ? fotoServicio : `data:image/jpeg;base64,${fotoServicio}`;
 };
 
-// Junta los servicios por su categoria real (la que escribio el prestador al publicarlos)
-// y devuelve los grupos ordenados alfabeticamente por nombre de categoria.
+// Junta los servicios por su categoria real (la que escribio el prestador al publicarlos).
 const agruparPorCategoria = (servicios) => {
   const grupos = new Map();
   for (const servicio of servicios) {
@@ -35,15 +45,33 @@ const agruparPorCategoria = (servicios) => {
     if (!grupos.has(categoria)) grupos.set(categoria, []);
     grupos.get(categoria).push(servicio);
   }
-  return [...grupos.entries()].sort(([a], [b]) => a.localeCompare(b));
+  return grupos;
+};
+
+// Separa las categorias que ya juntaron mas de UMBRAL_CARRUSEL_PROPIO servicios (esas
+// se muestran en su propio carrusel) del resto, que van todas mezcladas en uno general.
+const separarPorTamañoDeCategoria = (servicios) => {
+  const grupos = agruparPorCategoria(servicios);
+  const categoriasPropias = [];
+  const serviciosGenerales = [];
+
+  for (const [categoria, lista] of grupos) {
+    if (lista.length > UMBRAL_CARRUSEL_PROPIO) {
+      categoriasPropias.push([categoria, lista]);
+    } else {
+      serviciosGenerales.push(...lista);
+    }
+  }
+
+  categoriasPropias.sort(([a], [b]) => a.localeCompare(b));
+  return { serviciosGenerales, categoriasPropias };
 };
 
 const CarruselDeCategoria = ({ titulo, servicios }) => (
   <>
     <h2>{titulo}</h2>
     <Swiper
-      spaceBetween={24}
-      slidesPerView={4}
+      breakpoints={breakpointsServicios}
       navigation
       autoplay={{ delay: 3000 }}
       loop={servicios.length > 4}
@@ -57,6 +85,7 @@ const CarruselDeCategoria = ({ titulo, servicios }) => (
               alt={servicio.nombre}
               style={styles.slideImage}
             />
+            <span className="badge bg-secondary">{servicio.categorias}</span>
             <h5>{servicio.nombre}</h5>
             <p>{servicio.descripcion || 'Descripción no disponible'}</p>
             <p>$ {servicio.precio}</p>
@@ -68,24 +97,34 @@ const CarruselDeCategoria = ({ titulo, servicios }) => (
 );
 
 const Carrusel = () => {
-  const [categorias, setCategorias] = useState([]);
+  const [serviciosGenerales, setServiciosGenerales] = useState([]);
+  const [categoriasPropias, setCategoriasPropias] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     filtroServicios({})
-      .then((servicios) => setCategorias(agruparPorCategoria(servicios)))
+      .then((servicios) => {
+        const { serviciosGenerales, categoriasPropias } = separarPorTamañoDeCategoria(servicios);
+        setServiciosGenerales(serviciosGenerales);
+        setCategoriasPropias(categoriasPropias);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
   if (loading) return <div>Cargando servicios...</div>;
   if (error) return <div>Error: {error}</div>;
-  if (categorias.length === 0) return <div>Todavía no hay servicios publicados.</div>;
+  if (serviciosGenerales.length === 0 && categoriasPropias.length === 0) {
+    return <div>Todavía no hay servicios publicados.</div>;
+  }
 
   return (
     <div style={styles.carouselContainer}>
-      {categorias.map(([categoria, servicios]) => (
+      {serviciosGenerales.length > 0 && (
+        <CarruselDeCategoria titulo="Servicios" servicios={serviciosGenerales} />
+      )}
+      {categoriasPropias.map(([categoria, servicios]) => (
         <CarruselDeCategoria key={categoria} titulo={categoria} servicios={servicios} />
       ))}
     </div>

@@ -10,13 +10,11 @@ import amigos from '../../assets/amigos.png'
 import { listarAmigosPropios, listarAmigosRecomendados, agregarAmigo } from "../../Service/AmigoApi";
 import { useAuth } from "../../context/AuthContext";
 
-const styles = {
-    slideImage: {
-        width: '250px',
-        height: '250px',
-        objectFit: 'cover',
-        borderRadius: '50%',
-    },
+// Menos slides por vista en pantallas chicas, para que no queden apretadas.
+const breakpointsAmigos = {
+    0: { slidesPerView: 2, spaceBetween: 8 },
+    576: { slidesPerView: 3, spaceBetween: 10 },
+    992: { slidesPerView: 4, spaceBetween: 10 },
 };
 
 function Social() {
@@ -74,15 +72,14 @@ function Social() {
             {propios.length === 0 ? (
                 <p>Todavía no tenés amigos agregados.</p>
             ) : (
-                <Swiper spaceBetween={10} slidesPerView={4} navigation autoplay={{ delay: 3000 }} loop={propios.length > 4} modules={[Navigation, Autoplay]}>
+                <Swiper breakpoints={breakpointsAmigos} navigation autoplay={{ delay: 3000 }} loop={propios.length > 4} modules={[Navigation, Autoplay]}>
                     {propios.map(persona => (
                         <SwiperSlide className="contenedor-social" key={persona.id}>
                             <Link to={`/dashboard/perfil/${persona.amigoId}`}>
                                 <img
                                     src={persona.fotoPerfil || `https://picsum.photos/150/100?random=${persona.amigoId}`}
-                                    className="me-3"
+                                    className="me-3 avatar-amigo"
                                     alt={`Imagen de ${persona.nombre}`}
-                                    style={styles.slideImage}
                                 />
                                 <div>
                                     <h5 className="mb-1">{persona.nombre}</h5>
@@ -97,15 +94,14 @@ function Social() {
             {recomendados.length === 0 ? (
                 <p>No hay recomendaciones por ahora.</p>
             ) : (
-                <Swiper spaceBetween={10} slidesPerView={4} navigation autoplay={{ delay: 3000 }} loop={recomendados.length > 4} modules={[Navigation, Autoplay]}>
+                <Swiper breakpoints={breakpointsAmigos} navigation autoplay={{ delay: 3000 }} loop={recomendados.length > 4} modules={[Navigation, Autoplay]}>
                     {recomendados.map(persona => (
                         <SwiperSlide className="contenedor-social" key={persona.amigoId}>
                             <Link to={`/dashboard/perfil/${persona.amigoId}`}>
                                 <img
                                     src={persona.fotoPerfil || `https://picsum.photos/150/100?random=${persona.amigoId}`}
-                                    className="me-3"
+                                    className="me-3 avatar-amigo"
                                     alt={`Imagen de ${persona.nombre}`}
-                                    style={styles.slideImage}
                                 />
                                 <div>
                                     <h5 className="mb-1">{persona.nombre}</h5>

@@ -29,6 +29,17 @@
     opacity: 1;
 }
 
+// En touch no existe :hover, asi que mostramos las flechas siempre para que
+// se puedan usar (ademas del swipe, que ya funciona nativo en Swiper).
+@media (hover: none), (max-width: 768px) {
+    .swiper .swiper-button-prev,
+    .swiper .swiper-button-next {
+        opacity: 1;
+        height: 40px;
+        width: 30px;
+    }
+}
+
 .swiper .swiper-pagination {
     --swiper-pagination-color: #32a6db;
     --swiper-pagination-bullet-size: 6px;
@@ -57,4 +68,8 @@
 
   h5, p{
     padding: 0.5rem;
+  }
+
+  .swiper .badge {
+    margin: 0.5rem 0.5rem 0;
   }

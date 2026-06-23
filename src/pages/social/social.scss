@@ -1,6 +1,7 @@
 .social{
     width: 50%;
     margin: auto;
+    padding: 0 1rem;
     .h2-tus-amigos{
         margin: 2rem 0;
     }
@@ -9,6 +10,18 @@
         width: 100%;
     }
     .btn-agregar{
+        width: 100%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .social {
+        width: 85%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .social {
         width: 100%;
     }
 }

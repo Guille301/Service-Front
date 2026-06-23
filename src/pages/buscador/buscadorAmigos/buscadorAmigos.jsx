@@ -58,11 +58,11 @@ function BuscadorAmigos() {
                         .filter((cliente) => cliente.id !== user?.id)
                         .map((cliente) => (
                         <div key={cliente.id} className="col-12 mb-3">
-                            <div className="card d-flex flex-row align-items-center p-3">
-                                <Link to={`/dashboard/perfil/${cliente.id}`}>
+                            <div className="card d-flex flex-column flex-sm-row align-items-center p-3 text-center text-sm-start">
+                                <Link to={`/dashboard/perfil/${cliente.id}`} className="d-flex flex-column flex-sm-row align-items-center">
                                     <img
                                         src={cliente.fotoPerfil || `https://picsum.photos/150/100?random=${cliente.id}`}
-                                        className="rounded me-3"
+                                        className="rounded mb-2 mb-sm-0 me-sm-3"
                                         alt={`Imagen de ${cliente.nombre}`}
                                         style={{ width: "150px", height: "100px", objectFit: "cover" }}
                                     />
@@ -71,7 +71,7 @@ function BuscadorAmigos() {
                                     </div>
                                 </Link>
                                 <button
-                                    className="btn btn-primary"
+                                    className="btn btn-primary mt-2 mt-sm-0 ms-sm-auto"
                                     disabled={agregados.includes(cliente.id)}
                                     onClick={() => handleAgregar(cliente.id)}
                                 >

@@ -1,12 +1,14 @@
 .navbar {
     background-color: #32a6db;
-    width: 100vw;
-    height: 100px;
+    width: 100%;
+    min-height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
     .container-fluid {
+        flex-wrap: wrap;
         a {
             color: white;
             text-decoration: none;
@@ -18,6 +20,47 @@
         li{
             display: flex;
             align-items: center;
+        }
+    }
+    .header-acciones {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 0.5rem;
+    }
+}
+
+// Tablets
+@media (max-width: 991.98px) {
+    .navbar {
+        .container-fluid a img {
+            width: 70px;
+        }
+        .navbar-collapse {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .navbar-nav {
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .header-acciones {
+            margin: 0 auto;
+        }
+    }
+}
+
+// Celulares
+@media (max-width: 575.98px) {
+    .navbar {
+        .container-fluid a img {
+            width: 56px;
+        }
+        .header-acciones {
+            gap: 0.75rem !important;
+            span {
+                width: 100%;
+                text-align: center;
+            }
         }
     }
 }

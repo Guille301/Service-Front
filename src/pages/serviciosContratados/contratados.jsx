@@ -54,10 +54,10 @@ function Contratados() {
             <div className="row">
                 {contratados.map((c) => (
                     <div key={c.id} className="col-12 mb-3">
-                        <div className="card d-flex flex-row align-items-center p-3">
+                        <div className="card d-flex flex-column flex-sm-row align-items-center p-3 text-center text-sm-start">
                             <img
                                 src={c.fotoServicio && c.fotoServicio.startsWith("http") ? c.fotoServicio : `https://picsum.photos/150/100?random=${c.servicioId}`}
-                                className="rounded me-3"
+                                className="rounded mb-2 mb-sm-0 me-sm-3"
                                 alt={`Imagen de ${c.nombreServicio}`}
                                 style={{ width: "150px", height: "100px", objectFit: "cover" }}
                             />
@@ -70,7 +70,7 @@ function Contratados() {
 
                             <button
                                 disabled={c.estado !== true}
-                                className="btn btn-primary ms-auto"
+                                className="btn btn-primary mt-2 mt-sm-0 ms-sm-auto"
                                 onClick={() => setClasificando(clasificando === c.id ? null : c.id)}
                             >
                                 Clasificar

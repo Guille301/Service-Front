@@ -68,7 +68,7 @@ function Header() {
                             </li>
                         )}
                     </ul>
-                    <div className="d-flex align-items-center gap-3 mx-auto">
+                    <div className="d-flex align-items-center gap-3 mx-auto header-acciones">
                         {user?.tipoUsuario === "prestador" && (
                             /* Notificacion de solicitudes pendientes (solo prestador) */
                             <Link to="/dashboard/notificacion" className="position-relative" title="Notificaciones">

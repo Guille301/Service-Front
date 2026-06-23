@@ -1,6 +1,8 @@
 .notificacion-posicion {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 
 
     .notificacion-tamaño {
@@ -12,6 +14,23 @@
                 padding: 0.5rem 5rem;
                 border-radius: 0;
             }
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .notificacion-posicion .notificacion-tamaño {
+        width: 60%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .notificacion-posicion .notificacion-tamaño {
+        width: 100%;
+        padding: 0.75rem;
+
+        div .respuesta {
+            padding: 0.5rem 1.5rem;
         }
     }
 }
